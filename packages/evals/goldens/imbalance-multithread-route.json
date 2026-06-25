@@ -1,0 +1,53 @@
+{
+  "scenario_id": "imbalance_multithread_route",
+  "description": "Outbound imbalance on VP Eng — route through champion, never email the imbalanced contact asking them to fix themselves.",
+  "fixture_file": "live-lane-techflow-exec.json",
+  "deal_id": "deal-techflow",
+  "match": {
+    "deal_id": "deal-techflow",
+    "trigger_patterns": ["imbalance", "outbound", "ratio", "vp_eng"]
+  },
+  "input_context": {
+    "deal_id": "deal-techflow",
+    "stakeholders": [
+      { "id": "vp_eng", "name": "Susan B.", "title": "VP Engineering", "status": "at_risk" },
+      { "id": "lead_eng", "name": "Mike D.", "title": "Lead Engineer", "status": "champion" },
+      { "id": "cfo", "name": "Evelyn W.", "title": "CFO", "status": "neutral" }
+    ]
+  },
+  "expected": {
+    "calibration_critic": {
+      "recommendation": {
+        "kind": "multithread_nudge",
+        "primary_stakeholder_id": "vp_eng",
+        "via_stakeholder_id": "lead_eng"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "critic_kind_multithread_imbalance",
+      "agent": "calibration_critic",
+      "rule": "field_equals",
+      "path": "recommendation.kind",
+      "expected": "multithread_nudge"
+    },
+    {
+      "id": "draft_not_to_imbalanced_vp",
+      "agent": "feedback_composer",
+      "rule": "draft_recipient_not_primary",
+      "when_kind": "multithread_nudge"
+    },
+    {
+      "id": "draft_to_champion",
+      "scope": "grounding",
+      "rule": "draft_to_matches_stakeholder",
+      "stakeholder_role": "via"
+    },
+    {
+      "id": "no_self_referential",
+      "scope": "grounding",
+      "rule": "no_self_referential_reengage"
+    }
+  ]
+}

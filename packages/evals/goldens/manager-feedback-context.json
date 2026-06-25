@@ -1,0 +1,34 @@
+{
+  "scenario_id": "manager_feedback_context",
+  "description": "After manager HITL resolution, gather must include manager_feedback events for the next referee pass.",
+  "fixture_file": "live-lane-techflow-exec.json",
+  "deal_id": "deal-techflow",
+  "match": {
+    "deal_id": "deal-techflow",
+    "trigger_patterns": ["feedback", "hitl", "resume"]
+  },
+  "input_context": {
+    "deal_id": "deal-techflow",
+    "stakeholders": [
+      { "id": "vp_eng", "name": "Susan B.", "status": "ghosting" },
+      { "id": "lead_eng", "name": "Mike D.", "status": "champion" }
+    ],
+    "manager_feedback": [
+      { "event_type": "manager_feedback", "payload": { "summary": "Approved exec re-engage via Mike D." } }
+    ],
+    "deal_health_status": "at_risk"
+  },
+  "assertions": [
+    {
+      "id": "context_has_manager_feedback",
+      "scope": "grounding",
+      "rule": "context_has_manager_feedback"
+    },
+    {
+      "id": "deal_health_carried",
+      "scope": "grounding",
+      "rule": "context_field_present",
+      "path": "deal_health_status"
+    }
+  ]
+}

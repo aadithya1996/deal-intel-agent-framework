@@ -1,0 +1,439 @@
+{
+  "deal_id": "deal-acme-corp",
+  "deal_name": "Acme Corp",
+  "rep_id": "rep-alex",
+  "events": [
+    {
+      "id": "evt-acme-001",
+      "source": "crm",
+      "event_type": "stage_changed",
+      "ts": "2026-03-01T09:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "from_stage": null, "to_stage": "Discovery", "amount": 1250000 }
+    },
+    {
+      "id": "evt-acme-002",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-03-01T09:30:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "cto", "name": "Raj M.", "title": "CTO", "department": "Engineering" }
+    },
+    {
+      "id": "evt-acme-003",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-03-01T09:35:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "vpe", "name": "Chen L.", "title": "VP Eng", "department": "Engineering" }
+    },
+    {
+      "id": "evt-acme-004",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-03-01T09:40:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "cfo", "name": "Sarah K.", "title": "CFO", "department": "Finance" }
+    },
+    {
+      "id": "evt-acme-005",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-03-05T14:00:00Z",
+      "actor": "Raj M.",
+      "payload": { "participants": ["Raj M.", "Chen L.", "Alex M."], "duration_min": 45 },
+      "derived": { "sentiment": "very_positive", "key_topics": ["architecture", "scalability", "security"] }
+    },
+    {
+      "id": "evt-acme-006",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-03-08T10:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "to": "Sarah K.", "subject": "Follow-up: Discovery Call Summary" }
+    },
+    {
+      "id": "evt-acme-007",
+      "source": "email",
+      "event_type": "email_received",
+      "ts": "2026-03-09T11:30:00Z",
+      "actor": "Sarah K.",
+      "payload": { "from": "Sarah K.", "subject": "Re: Discovery Call Summary", "thread_id": "thread-001" }
+    },
+    {
+      "id": "evt-acme-008",
+      "source": "crm",
+      "event_type": "stage_changed",
+      "ts": "2026-03-15T09:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "from_stage": "Discovery", "to_stage": "Evaluating" }
+    },
+    {
+      "id": "evt-acme-009",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-03-15T09:30:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "sec", "name": "Priya R.", "title": "Dir InfoSec", "department": "InfoSec" }
+    },
+    {
+      "id": "evt-acme-010",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-03-20T15:00:00Z",
+      "actor": "Chen L.",
+      "payload": { "participants": ["Chen L.", "Dev K.", "Alex M."], "duration_min": 60 },
+      "derived": { "sentiment": "positive", "key_topics": ["technical eval", "sandbox", "integrations"] }
+    },
+    {
+      "id": "evt-acme-011",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-03-25T09:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "to": "Priya R.", "subject": "Security Questionnaire & SOC2 Docs" }
+    },
+    {
+      "id": "evt-acme-012",
+      "source": "email",
+      "event_type": "email_received",
+      "ts": "2026-03-26T14:00:00Z",
+      "actor": "Priya R.",
+      "payload": { "from": "Priya R.", "subject": "Re: Security Questionnaire", "thread_id": "thread-002" }
+    },
+    {
+      "id": "evt-acme-013",
+      "source": "crm",
+      "event_type": "stage_changed",
+      "ts": "2026-04-01T09:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "from_stage": "Evaluating", "to_stage": "Technical Eval" }
+    },
+    {
+      "id": "evt-acme-014",
+      "source": "crm",
+      "event_type": "activity_logged",
+      "ts": "2026-04-05T10:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "activity": "Demo session with engineering team", "outcome": "positive" }
+    },
+    {
+      "id": "evt-acme-015",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-04-10T11:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "to": "Sarah K.", "subject": "Updated Pricing Proposal" }
+    },
+    {
+      "id": "evt-acme-016",
+      "source": "email",
+      "event_type": "email_received",
+      "ts": "2026-04-12T09:30:00Z",
+      "actor": "Sarah K.",
+      "payload": {
+        "from": "Sarah K.",
+        "subject": "Re: Updated Pricing Proposal",
+        "thread_id": "thread-003",
+        "body": "Alex — $1.25M is above our threshold for unbudgeted initiatives. Need clearer payback inside 12 months. Also waiting on Priya's security sign-off before finance will engage seriously."
+      },
+      "derived": { "sentiment": "neutral", "key_topics": ["budget review", "Q3 planning"], "failure_families": ["Value / business case", "Pricing / commercial"] }
+    },
+    {
+      "id": "evt-acme-quote-1",
+      "source": "cpq",
+      "event_type": "quote_sent",
+      "ts": "2026-04-18T11:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "amount": 1250000, "discount_pct": 0, "term_years": 3, "version": 1, "quote": { "version": 1, "amount": 1250000, "discount_pct": 0, "term": "3-year", "status": "sent" } },
+      "derived": { "failure_families": ["Pricing / commercial"] }
+    },
+    {
+      "id": "evt-acme-quote-2",
+      "source": "cpq",
+      "event_type": "quote_revised",
+      "ts": "2026-04-22T15:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "amount": 1100000, "discount_pct": 12, "term_years": 3, "version": 2, "from_amount": 1250000, "quote": { "version": 2, "amount": 1100000, "discount_pct": 12, "term": "3-year", "status": "revised" } },
+      "derived": { "failure_families": ["Pricing / commercial"] }
+    },
+    {
+      "id": "evt-acme-ext-1",
+      "source": "crm",
+      "event_type": "close_date_changed",
+      "ts": "2026-05-08T09:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "from_date": "2026-10-30", "to_date": "2027-01-15", "reason": "Q3 budget freeze + Finance reorg" },
+      "derived": { "failure_families": ["External / timing"] }
+    },
+    {
+      "id": "evt-acme-skeptic-1",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-05-12T10:00:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "vp_ops", "name": "Dana P.", "title": "VP Ops", "department": "Operations", "note": "Late entry — re-opened build-vs-buy debate" },
+      "derived": { "failure_families": ["Internal consensus"] }
+    },
+    {
+      "id": "evt-acme-017",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-04-20T14:00:00Z",
+      "actor": "Raj M.",
+      "payload": { "participants": ["Raj M.", "Alex M."], "duration_min": 30 },
+      "derived": { "sentiment": "positive", "key_topics": ["roadmap", "InfoSec review starting"] }
+    },
+    {
+      "id": "evt-acme-018",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-04-25T10:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "to": "Priya R.", "subject": "InfoSec Portal Access & Documentation" }
+    },
+    {
+      "id": "evt-acme-019",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-05-01T09:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "to": "Priya R.", "subject": "Follow-up: Security Questionnaire Status" }
+    },
+    {
+      "id": "evt-acme-020",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-05-05T11:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "to": "Sarah K.", "subject": "Business Case Deck & ROI Summary" }
+    },
+    {
+      "id": "evt-acme-021",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-05-10T15:00:00Z",
+      "actor": "Chen L.",
+      "payload": { "participants": ["Chen L.", "Priya R.", "Alex M."], "duration_min": 25 },
+      "derived": { "sentiment": "neutral", "key_topics": ["InfoSec bottleneck", "security portal access"], "competitor_mention": "LegacyTool Inc" }
+    },
+    {
+      "id": "evt-acme-022",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-05-15T10:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "to": "Priya R.", "subject": "Checking in: Security Review Progress" }
+    },
+    {
+      "id": "evt-acme-023",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-05-19T09:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "to": "Priya R.", "subject": "SOC2 Compliance Report & Security Brief" }
+    },
+    {
+      "id": "evt-acme-024",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-05-22T14:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "to": "Sarah K.", "subject": "Budget Sync Request" }
+    },
+    {
+      "id": "evt-acme-cfo-ghost",
+      "source": "crm",
+      "event_type": "stakeholder_updated",
+      "ts": "2026-05-23T09:00:00Z",
+      "actor": "system",
+      "payload": {
+        "stakeholder_id": "cfo",
+        "status": "ghosting",
+        "heat_score": 2.0,
+        "last_touchpoint": "Unreplied to budget sync — 18 days since last inbound"
+      }
+    },
+    {
+      "id": "evt-acme-alert-cfo",
+      "source": "system",
+      "event_type": "alert_raised",
+      "ts": "2026-05-23T16:00:00Z",
+      "actor": "system",
+      "payload": {
+        "alert_id": "alert-acme-cfo-1",
+        "severity": "critical",
+        "kind": "executive_disengagement",
+        "summary": "CFO Sarah K. disengaged — budget sync unreplied, close date slipped to Q1, finance never engaged after pricing pushback.",
+        "stakeholder_id": "cfo",
+        "evidence": [
+          "Close date pushed May 8 — Q3 budget freeze cited",
+          "Sarah K. last inbound April 12 — pricing above threshold",
+          "Three budget sync emails sent with no CFO response"
+        ]
+      }
+    },
+    {
+      "id": "evt-acme-rec-cfo",
+      "source": "system",
+      "event_type": "recommendation_made",
+      "ts": "2026-05-23T16:05:00Z",
+      "actor": "system",
+      "payload": {
+        "recommendation_id": "rec-acme-cfo-1",
+        "alert_id": "alert-acme-cfo-1",
+        "kind": "reactive_email",
+        "audience": "manager",
+        "rep_id": "rep-alex",
+        "text": "Re-engage CFO on budget path — offer executive ROI session before RFP deadline",
+        "draft": {
+          "to": "Sarah K.",
+          "subject": "Acme Budget Path — Executive ROI Session Before RFP",
+          "body": "Hi Sarah,\n\nI know finance is navigating the Q3 freeze and reorg. Engineering is ready to move once InfoSec completes the appendix — I'd like 30 minutes to walk through a 12-month payback model and how we de-risk the security review.\n\nCan we schedule before Friday's RFP deadline?\n\nBest,\nAlex"
+        },
+        "status": "awaiting_approval"
+      }
+    },
+    {
+      "id": "evt-acme-025",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-05-25T11:30:00Z",
+      "actor": "Alex M.",
+      "payload": { "to": "Priya R.", "subject": "Security Portal Access Check" }
+    },
+    {
+      "id": "evt-acme-rfp-gap",
+      "source": "email",
+      "event_type": "email_received",
+      "ts": "2026-05-26T09:00:00Z",
+      "actor": "Chen L.",
+      "payload": {
+        "from": "Chen L.",
+        "subject": "RFP deadline Friday — LegacyTool already submitted",
+        "body": "Priya flagged our security appendix is still missing 12 required items. LegacyTool submitted a complete RFP package yesterday. We cannot advance without a complete submission."
+      },
+      "derived": {
+        "sentiment": "concerned",
+        "competitor_mention": "LegacyTool Inc",
+        "failure_families": ["Technical / product fit", "Competitive"],
+        "suspected_mode": "security_compliance_gap"
+      }
+    },
+    {
+      "id": "evt-acme-025a",
+      "source": "crm",
+      "event_type": "stakeholder_updated",
+      "ts": "2026-05-26T10:00:00Z",
+      "actor": "system",
+      "payload": {
+        "stakeholder_id": "sec",
+        "heat_score": 2.5,
+        "status": "at-risk",
+        "last_touchpoint": "RFP 58% complete — deadline May 28"
+      }
+    },
+    {
+      "id": "evt-acme-025b",
+      "source": "crm",
+      "event_type": "stakeholder_removed",
+      "ts": "2026-05-27T10:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "stakeholder_id": "vps", "reason": "Dir Finance departed — budget thread paused" }
+    },
+    {
+      "id": "evt-acme-026",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-05-28T15:00:00Z",
+      "actor": "Raj M.",
+      "payload": { "participants": ["Raj M.", "Chen L.", "Alex M."], "duration_min": 40 },
+      "derived": { "sentiment": "positive", "key_topics": ["architecture validation", "security architecture"] }
+    },
+    {
+      "id": "evt-acme-027",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-05-30T10:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "to": "Sarah K.", "subject": "Final Pricing & Executive Summary" }
+    },
+    {
+      "id": "evt-acme-028",
+      "source": "system",
+      "event_type": "alert_raised",
+      "ts": "2026-05-28T16:00:00Z",
+      "actor": "system",
+      "payload": {
+        "alert_id": "alert-acme-rfp-1",
+        "severity": "critical",
+        "kind": "rfp_submission_failure",
+        "summary": "Security RFP submission incomplete (58%) with deadline in 24h. LegacyTool submitted a complete package.",
+        "stakeholder_id": "sec",
+        "evidence": [
+          "RFP appendix missing 12 required security items per Priya R.",
+          "LegacyTool Inc submitted complete RFP May 27",
+          "Technical Eval stage requires completed security questionnaire before shortlist"
+        ]
+      }
+    },
+    {
+      "id": "evt-acme-029",
+      "source": "system",
+      "event_type": "recommendation_made",
+      "ts": "2026-05-28T16:05:00Z",
+      "actor": "system",
+      "payload": {
+        "recommendation_id": "rec-acme-rfp-1",
+        "alert_id": "alert-acme-rfp-1",
+        "kind": "reactive_email",
+        "audience": "manager",
+        "rep_id": "rep-alex",
+        "text": "Escalate RFP completion — offer dedicated security engineer to close 12 open items before deadline",
+        "draft": {
+          "to": "Priya R.",
+          "subject": "RFP Deadline Support — Security Appendix Completion",
+          "body": "Hi Priya,\n\nI understand the security appendix still has 12 open items with the RFP deadline tomorrow. I've looped in our security engineer who can join a working session today to complete the remaining questionnaire sections.\n\nCan we block 45 minutes to close this out before LegacyTool advances to shortlist?\n\nBest,\nAlex"
+        },
+        "status": "awaiting_approval"
+      }
+    },
+    {
+      "id": "evt-acme-030",
+      "source": "crm",
+      "event_type": "deal_closed_lost",
+      "ts": "2026-06-05T09:00:00Z",
+      "actor": "Alex M.",
+      "payload": { "reason": "Incomplete RFP submission at deadline — LegacyTool selected" }
+    },
+    {
+      "id": "evt-acme-031",
+      "source": "system",
+      "event_type": "loss_rca",
+      "ts": "2026-06-06T10:00:00Z",
+      "actor": "system",
+      "payload": {
+        "pattern_id": "pat-acme-rca-1",
+        "scope": "deal",
+        "title": "Root cause: RFP submission failure",
+        "summary": "Deal lost when security RFP remained 58% complete at deadline; competitor submitted on time",
+        "evidence": ["12 open security appendix items May 26", "LegacyTool complete submission May 27", "No working session scheduled before deadline"]
+      }
+    },
+    {
+      "id": "evt-acme-032",
+      "source": "system",
+      "event_type": "pattern_written",
+      "ts": "2026-06-06T10:05:00Z",
+      "actor": "system",
+      "payload": {
+        "pattern_id": "pat-team-1",
+        "scope": "team",
+        "title": "RFP submission failure at Technical Eval",
+        "summary": "When security RFP < 80% complete 72h before deadline, assign dedicated SE working session — not email follow-ups",
+        "evidence": ["Seen in 3 recent deals", "Email-only follow-ups fail when appendix items remain open"],
+        "source_deal_ids": ["deal-acme-corp"]
+      }
+    }
+  ]
+}

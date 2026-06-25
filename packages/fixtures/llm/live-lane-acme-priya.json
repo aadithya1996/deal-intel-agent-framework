@@ -1,0 +1,62 @@
+{
+  "orchestrator": {
+    "route": "live_lane",
+    "confidence": 0.91,
+    "intent_summary": "Security RFP submission incomplete with deadline imminent — competitor submitted",
+    "entry_focus": ["slippage", "rep_audit", "compose"]
+  },
+  "slippage_detector": {
+    "verdict": "slipping",
+    "severity": "critical",
+    "confidence": 0.89,
+    "summary": "Security RFP 58% complete with deadline in 24h; LegacyTool submitted complete package",
+    "symptoms": [
+      {
+        "family": "technical_product_fit",
+        "suspected_mode": "security_compliance_gap",
+        "detectability_tier": "A",
+        "stakeholder_id": "sec",
+        "detail": "12 open appendix items; competitor RFP submitted May 27",
+        "citations": ["evt-acme-rfp-gap", "evt-acme-025a"],
+        "confidence": 0.88
+      }
+    ],
+    "suggested_actions": ["Schedule SE working session to close RFP items", "Escalate to CTO before deadline"]
+  },
+  "rep_action_auditor": {
+    "verdict": "action_gap",
+    "severity": "warning",
+    "confidence": 0.76,
+    "summary": "Email follow-ups sent but no working session scheduled to complete RFP appendix",
+    "action_type": "RepAction",
+    "draft_stub": {
+      "kind": "reactive_email",
+      "to_stakeholder_id": "sec",
+      "goal": "Complete RFP before deadline",
+      "talking_points": ["12 open items flagged May 26", "Offer dedicated SE session today"]
+    }
+  },
+  "calibration_critic": {
+    "decision": "alert",
+    "severity": "critical",
+    "merged_summary": "RFP submission failure risk — surface escalation draft for manager approval",
+    "recommendation": {
+      "kind": "reactive_email",
+      "owner": "ManagerApproval",
+      "audience": "manager",
+      "primary_stakeholder_id": "sec",
+      "via_stakeholder_id": "cto",
+      "action_text": "Escalate RFP completion with dedicated security engineer session"
+    }
+  },
+  "feedback_composer": {
+    "kind": "reactive_email",
+    "owner": "ManagerApproval",
+    "voice": "rep",
+    "primary_draft": {
+      "to": "Priya R.",
+      "subject": "RFP Deadline Support — Security Appendix Completion",
+      "body": "Hi Priya,\n\nI understand the security appendix still has 12 open items with the RFP deadline tomorrow. I've looped in our security engineer who can join a working session today to complete the remaining questionnaire sections.\n\nCan we block 45 minutes to close this out before LegacyTool advances to shortlist?\n\nBest,\nAlex"
+    }
+  }
+}

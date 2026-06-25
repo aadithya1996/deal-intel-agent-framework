@@ -1,0 +1,359 @@
+/* Shadcn UI Design System tokens (Zinc Light Mode) */
+:root {
+  /* Shadcn Core Colors (Zinc Light) */
+  --background: 0 0% 100%;
+  --foreground: 240 10% 3.9%;
+  
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 3.9%;
+  
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 3.9%;
+  
+  --primary: 240 5.9% 10%;
+  --primary-foreground: 0 0% 98%;
+  
+  --secondary: 240 4.8% 95.9%;
+  --secondary-foreground: 240 5.9% 10%;
+  
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%;
+  
+  --accent: 240 4.8% 95.9%;
+  --accent-foreground: 240 5.9% 10%;
+  
+  --border: 240 5.9% 90%;
+  --input: 240 5.9% 90%;
+  --ring: 240 10% 3.9%;
+
+  /* Map to our existing legacy variable names for backwards compatibility */
+  --color-background-base: hsl(var(--background));
+  --color-background-primary: hsl(var(--card));
+  --color-background-secondary: hsl(var(--muted));
+  --color-background-tertiary: hsl(var(--accent));
+  
+  --color-border-primary: hsl(var(--border));
+  --color-border-secondary: hsl(var(--border));
+  --color-border-tertiary: hsl(var(--border));
+
+  --color-text-primary: hsl(var(--foreground));
+  --color-text-secondary: hsl(var(--muted-foreground));
+  --color-text-tertiary: hsl(var(--muted-foreground));
+
+  /* PRESERVED: Semantic states for alerts and graph (Light Mode adjusted) */
+  --color-background-success: #d1fae5;
+  --color-text-success: #065f46;
+  --color-border-success: #10b981;
+
+  --color-background-warning: #fef3c7;
+  --color-text-warning: #92400e;
+  --color-border-warning: #f59e0b;
+
+  --color-background-danger: #fee2e2;
+  --color-text-danger: #991b1b;
+  --color-border-danger: #ef4444;
+
+  --color-background-info: #dbeafe;
+  --color-text-info: #1e40af;
+  --color-border-info: #3b82f6;
+
+  --color-background-gray: hsl(var(--muted));
+  --color-text-gray: hsl(var(--muted-foreground));
+  --color-border-gray: hsl(var(--border));
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+
+  /* Shadcn strict radii (minimal) */
+  --border-radius-sm: 0.125rem; /* 2px */
+  --border-radius-md: 0.375rem; /* 6px */
+  --border-radius-lg: 0.5rem;   /* 8px */
+  --border-radius-xl: 0.75rem;  /* 12px */
+  
+  /* Remove excessive glow shadows, keep flat minimal shadows */
+  --box-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --box-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --box-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.15);
+  
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background-base);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.page-fixed {
+  overflow: hidden;
+  height: 100vh;
+}
+
+body.page-scroll {
+  overflow: auto;
+  min-height: 100vh;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-primary);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+/* Card panels */
+.panel {
+  background: var(--color-background-primary);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--box-shadow-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.panel:hover {
+  border-color: var(--color-border-primary);
+  box-shadow: var(--box-shadow-lg);
+}
+
+/* Badges */
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-weight: 600;
+  text-transform: capitalize;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.badge-green {
+  background: var(--color-background-success);
+  color: var(--color-text-success);
+  border: 1px solid rgba(52, 211, 153, 0.2);
+}
+.badge-amber {
+  background: var(--color-background-warning);
+  color: var(--color-text-warning);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+}
+.badge-red {
+  background: var(--color-background-danger);
+  color: var(--color-text-danger);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+}
+.badge-gray {
+  background: var(--color-background-gray);
+  color: var(--color-text-gray);
+  border: 1px solid rgba(161, 161, 170, 0.2);
+}
+.badge-info {
+  background: var(--color-background-info);
+  color: var(--color-text-info);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+}
+
+/* Interactive elements */
+.btn {
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  font-weight: 500;
+  transition: colors var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.25rem;
+}
+.btn:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.btn-primary {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.btn-primary:hover {
+  background: hsl(var(--primary) / 0.9);
+}
+.btn-outline {
+  border-color: hsl(var(--border));
+  background: transparent;
+  color: hsl(var(--foreground));
+}
+.btn-outline:hover {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+.btn-sm {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: var(--border-radius-md);
+  height: 32px;
+}
+
+.toggle-btn {
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  color: hsl(var(--muted-foreground));
+  transition: all var(--transition-fast);
+}
+.toggle-btn.active {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+  font-weight: 500;
+}
+.toggle-btn:hover:not(.active) {
+  color: hsl(var(--foreground));
+}
+
+/* Inputs & Form controls */
+.select-input, .text-input, .textarea-input {
+  background: transparent;
+  border: 1px solid hsl(var(--input));
+  color: hsl(var(--foreground));
+  border-radius: var(--border-radius-md);
+  padding: 8px 12px;
+  font-size: 14px;
+  outline: none;
+  font-family: var(--font-sans);
+  width: 100%;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.select-input:focus-visible, .text-input:focus-visible, .textarea-input:focus-visible {
+  border-color: hsl(var(--ring));
+  box-shadow: 0 0 0 1px hsl(var(--ring));
+}
+.select-input::placeholder, .text-input::placeholder, .textarea-input::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Lists and details */
+.detail-card {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 12px;
+  font-size: 12px;
+  margin-top: 8px;
+  border: 1px solid var(--color-border-tertiary);
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-border-tertiary);
+}
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+/* Alert styles */
+.alert-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--border-radius-md);
+  font-size: 12px;
+  margin-bottom: 8px;
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+.alert-row:hover {
+  transform: translateY(-1px);
+}
+.alert-danger {
+  background: var(--color-background-danger);
+  color: var(--color-text-danger);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+.alert-warn {
+  background: var(--color-background-warning);
+  color: var(--color-text-warning);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+.alert-info {
+  background: var(--color-background-info);
+  color: var(--color-text-info);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+/* Animation Keyframes */
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 2px rgba(226, 75, 74, 0.4)); }
+  50% { opacity: .4; filter: drop-shadow(0 0 10px rgba(226, 75, 74, 0.8)); }
+}
+.pulse-node {
+  animation: pulse-red 2s ease-in-out infinite;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.slide-in {
+  animation: slide-in var(--transition-normal) forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in {
+  animation: fade-in var(--transition-fast) forwards;
+}
+
+/* D3 Graph styles */
+.node-group {
+  cursor: pointer;
+}
+.node-group:hover circle {
+  filter: brightness(1.15);
+}
+.edge {
+  stroke-linecap: round;
+  transition: stroke-width var(--transition-fast), stroke var(--transition-fast), stroke-opacity var(--transition-fast);
+}
+.edge.active {
+  stroke-opacity: 0.8;
+}
+.edge.dimmed {
+  stroke-opacity: 0.05;
+}
+.node-group.dimmed {
+  opacity: 0.15;
+}

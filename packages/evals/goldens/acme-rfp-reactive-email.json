@@ -1,0 +1,83 @@
+{
+  "scenario_id": "acme_rfp_reactive_email",
+  "description": "Security RFP deadline — reactive_email goes directly to at-risk stakeholder Priya R., not through a champion proxy.",
+  "fixture_file": "live-lane-acme-priya.json",
+  "deal_id": "deal-acme-corp",
+  "match": {
+    "deal_id": "deal-acme-corp",
+    "trigger_patterns": ["rfp", "security", "appendix", "compliance"]
+  },
+  "input_context": {
+    "deal_id": "deal-acme-corp",
+    "stakeholders": [
+      { "id": "sec", "name": "Priya R.", "title": "Dir InfoSec", "status": "at_risk" },
+      { "id": "cto", "name": "Raj M.", "title": "CTO", "status": "champion" },
+      { "id": "cfo", "name": "Sarah K.", "title": "CFO", "status": "ghosting" }
+    ]
+  },
+  "expected": {
+    "calibration_critic": {
+      "recommendation": {
+        "kind": "reactive_email",
+        "primary_stakeholder_id": "sec"
+      }
+    },
+    "feedback_composer": {
+      "kind": "reactive_email",
+      "primary_draft": {
+        "to": "Priya R."
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "slippage_verdict_slipping",
+      "agent": "slippage_detector",
+      "rule": "field_equals",
+      "path": "verdict",
+      "expected": "slipping"
+    },
+    {
+      "id": "slippage_symptoms_cited",
+      "agent": "slippage_detector",
+      "rule": "symptoms_have_citations",
+      "min_citations": 2
+    },
+    {
+      "id": "critic_kind_reactive",
+      "agent": "calibration_critic",
+      "rule": "field_equals",
+      "path": "recommendation.kind",
+      "expected": "reactive_email"
+    },
+    {
+      "id": "composer_kind_reactive",
+      "agent": "feedback_composer",
+      "rule": "field_equals",
+      "path": "kind",
+      "expected": "reactive_email"
+    },
+    {
+      "id": "draft_to_primary_stakeholder",
+      "agent": "feedback_composer",
+      "rule": "draft_to_matches_primary"
+    },
+    {
+      "id": "no_self_referential_reengage",
+      "agent": "feedback_composer",
+      "rule": "no_self_referential_reengage"
+    },
+    {
+      "id": "rep_audit_action_gap",
+      "agent": "rep_action_auditor",
+      "rule": "field_in",
+      "path": "verdict",
+      "expected": ["action_gap", "gap_found"]
+    },
+    {
+      "id": "prepared_draft_to_primary",
+      "scope": "grounding",
+      "rule": "draft_to_matches_primary"
+    }
+  ]
+}

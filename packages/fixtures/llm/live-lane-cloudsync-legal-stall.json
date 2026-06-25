@@ -1,0 +1,50 @@
+{
+  "slippage_detector": {
+    "verdict": "slipping",
+    "severity": "critical",
+    "confidence": 0.85,
+    "summary": "Legal counsel Lisa M. ghosting on MSA redlines — CFO budget approved, procurement blocked on legal paper",
+    "symptoms": [
+      {
+        "family": "blocker_gatekeeper_stall",
+        "suspected_mode": "legal_stall",
+        "detectability_tier": "A",
+        "stakeholder_id": "legal",
+        "detail": "Four MSA follow-ups since May 5; CFO + Procurement ready May 20",
+        "citations": ["evt-cs-014", "evt-cs-015", "evt-cs-legal-ghost"],
+        "confidence": 0.84
+      }
+    ],
+    "suggested_actions": ["Offer GC redline session with Lisa M.", "Escalate to CFO on legal blocker"]
+  },
+  "rep_action_auditor": {
+    "verdict": "action_gap",
+    "severity": "warning",
+    "confidence": 0.72,
+    "summary": "Email follow-ups to Legal but no GC session or exec escalation logged after 18-day silence",
+    "action_type": "RepAction"
+  },
+  "calibration_critic": {
+    "decision": "alert",
+    "severity": "critical",
+    "merged_summary": "Legal gatekeeper stall — route through procurement to unblock Lisa M. on MSA redlines",
+    "recommendation": {
+      "kind": "multithread_nudge",
+      "owner": "ManagerApproval",
+      "audience": "manager",
+      "primary_stakeholder_id": "legal",
+      "via_stakeholder_id": "proc",
+      "action_text": "Ask Tom R. to nudge Lisa M. on MSA redlines to unblock procurement"
+    }
+  },
+  "feedback_composer": {
+    "kind": "multithread_nudge",
+    "owner": "ManagerApproval",
+    "voice": "rep",
+    "primary_draft": {
+      "to": "Tom R.",
+      "subject": "Quick favor — reconnecting with Lisa M.",
+      "body": "Hi Tom,\n\nLisa has gone quiet on MSA redlines for 18 days — Sarah approved budget on our May 20 call and you confirmed procurement can PO same-day once legal returns paper.\n\nWould you be open to a quick nudge to get Lisa on a GC redline session this week?\n\nBest,\nMaya"
+    }
+  }
+}

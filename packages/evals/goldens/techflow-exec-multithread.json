@@ -1,0 +1,105 @@
+{
+  "scenario_id": "techflow_exec_multithread",
+  "description": "Ghosting VP Eng (Susan B.) — composer must route through champion Mike D., never self-referential Mike→Mike re-engage.",
+  "fixture_file": "live-lane-techflow-exec.json",
+  "deal_id": "deal-techflow",
+  "match": {
+    "deal_id": "deal-techflow",
+    "trigger_patterns": ["disengag", "ghost", "sponsor", "executive", "no-show"]
+  },
+  "input_context": {
+    "deal_id": "deal-techflow",
+    "stakeholders": [
+      { "id": "vp_eng", "name": "Susan B.", "title": "VP Engineering", "status": "ghosting" },
+      { "id": "lead_eng", "name": "Mike D.", "title": "Lead Engineer", "status": "champion" },
+      { "id": "cto", "name": "Robert K.", "title": "CTO", "status": "neutral" },
+      { "id": "cfo", "name": "Evelyn W.", "title": "CFO", "status": "neutral" }
+    ]
+  },
+  "expected": {
+    "calibration_critic": {
+      "decision": "alert",
+      "recommendation": {
+        "kind": "multithread_nudge",
+        "primary_stakeholder_id": "vp_eng",
+        "via_stakeholder_id": "lead_eng"
+      }
+    },
+    "feedback_composer": {
+      "kind": "multithread_nudge",
+      "primary_draft": {
+        "to": "Mike D."
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "slippage_verdict_slipping",
+      "agent": "slippage_detector",
+      "rule": "field_equals",
+      "path": "verdict",
+      "expected": "slipping"
+    },
+    {
+      "id": "slippage_severity_critical",
+      "agent": "slippage_detector",
+      "rule": "severity_at_least",
+      "path": "severity",
+      "min": "critical"
+    },
+    {
+      "id": "slippage_symptoms_cited",
+      "agent": "slippage_detector",
+      "rule": "symptoms_have_citations",
+      "min_citations": 2
+    },
+    {
+      "id": "critic_kind_multithread",
+      "agent": "calibration_critic",
+      "rule": "field_equals",
+      "path": "recommendation.kind",
+      "expected": "multithread_nudge"
+    },
+    {
+      "id": "critic_kind_when_ghosting_via",
+      "agent": "calibration_critic",
+      "rule": "critic_kind_multithread_when_ghosting_via"
+    },
+    {
+      "id": "composer_kind_multithread",
+      "agent": "feedback_composer",
+      "rule": "field_equals",
+      "path": "kind",
+      "expected": "multithread_nudge"
+    },
+    {
+      "id": "draft_not_to_ghosting_primary",
+      "agent": "feedback_composer",
+      "rule": "draft_recipient_not_primary",
+      "when_kind": "multithread_nudge"
+    },
+    {
+      "id": "draft_to_via_champion",
+      "agent": "feedback_composer",
+      "rule": "draft_to_matches_stakeholder",
+      "stakeholder_role": "via"
+    },
+    {
+      "id": "no_self_referential_reengage",
+      "agent": "feedback_composer",
+      "rule": "no_self_referential_reengage"
+    },
+    {
+      "id": "prepared_draft_routed",
+      "scope": "grounding",
+      "rule": "draft_to_matches_stakeholder",
+      "stakeholder_role": "via"
+    },
+    {
+      "id": "prepared_draft_complete",
+      "scope": "grounding",
+      "rule": "prepared_draft_has_fields",
+      "fields": ["to", "subject", "body"]
+    }
+  ]
+}

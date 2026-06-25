@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manager Console — Deal Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/src/styles/manager-console.css">
+</head>
+<body class="page-fixed">
+
+  <div class="manager-console">
+    <!-- Header -->
+    <header class="mc-header">
+      <div class="mc-header-row mc-header-row-top">
+        <div class="mc-header-left">
+          <div class="mc-logo">
+            <i class="ti ti-chart-dots-3"></i>
+            <span>Deal Intelligence</span>
+          </div>
+          <span class="mc-header-divider"></span>
+          <span class="mc-header-title">Manager Console</span>
+          <span class="ui-badge ui-badge-outline mc-demo-run-label" id="mc-demo-run-label" hidden></span>
+        </div>
+
+        <nav class="ui-site-nav mc-header-nav">
+          <a href="#" class="ui-nav-link active" id="nav-team-view">Console</a>
+          <a href="#" class="ui-nav-link" id="nav-live-lane-view" hidden>Live Lane (debug)</a>
+          <a href="#" class="ui-nav-link" id="nav-audit-view">Audit feed</a>
+          <a href="/architecture.html" class="ui-nav-link">Architecture</a>
+        </nav>
+
+        <div class="mc-header-right">
+          <button class="btn btn-outline btn-sm" id="mc-demo-setup-btn" type="button">
+            <i class="ti ti-player-play"></i> Start demo
+          </button>
+          <div class="mc-llm-toggle" title="Simulated = fixtures. Live = real OpenAI when LLM_MODE=live in .env">
+            <span class="mc-llm-label">LLM</span>
+            <button class="toggle-btn active" id="mc-llm-simulated">Simulated</button>
+            <button class="toggle-btn" id="mc-llm-live">Live</button>
+          </div>
+          <div class="mc-manager-info">
+            <div class="ui-avatar">JL</div>
+            <span class="mc-manager-name">Jordan Lee</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mc-header-row mc-header-row-stats">
+        <div class="ui-stat-group mc-header-stats">
+          <div class="ui-stat">
+            <span class="ui-stat-value" id="mc-deal-count">—</span>
+            <span class="ui-stat-label">Deals</span>
+          </div>
+          <div class="ui-stat">
+            <span class="ui-stat-value" id="mc-rep-count">—</span>
+            <span class="ui-stat-label">Reps</span>
+          </div>
+          <div class="ui-stat ui-stat-destructive">
+            <span class="ui-stat-value" id="mc-alert-count">0</span>
+            <span class="ui-stat-label">Alerts</span>
+          </div>
+          <div class="ui-stat ui-stat-warning">
+            <span class="ui-stat-value" id="mc-pending-count">0</span>
+            <span class="ui-stat-label">Pending</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="mc-agent-run-ribbon" id="mc-agent-run-ribbon" hidden aria-live="polite"></div>
+
+    <!-- Timeline -->
+    <div class="mc-timeline-bar">
+      <div class="mc-timeline-controls">
+        <button class="btn btn-outline btn-sm" id="mc-reset-btn">
+          <i class="ti ti-rotate-2"></i> New Demo Run
+        </button>
+        <span class="mc-timeline-label">Timeline</span>
+      </div>
+      <div class="mc-timeline-slider-wrap">
+        <div class="mc-timeline-track" id="mc-timeline-track">
+          <div class="mc-timeline-progress-fill" id="mc-timeline-progress"></div>
+          <div class="mc-timeline-markers" id="mc-timeline-markers"></div>
+        </div>
+      </div>
+      <div class="mc-timeline-date">
+        <span id="mc-sim-now">Loading…</span>
+        <span class="mc-timeline-range" id="mc-timeline-range"></span>
+      </div>
+      <button class="btn btn-primary btn-sm" id="mc-timeline-next" disabled>
+        <span id="mc-timeline-next-label">Next hop</span>
+        <i class="ti ti-player-track-next-filled"></i>
+      </button>
+    </div>
+
+    <!-- Main Views Container -->
+    <div class="mc-views-container">
+      
+      <!-- TEAM VIEW (fallback: inbox + learnings) -->
+      <div class="mc-view mc-team-view" id="mc-team-view">
+        
+        <!-- Action Queue (Inbox) -->
+        <aside class="mc-inbox-panel">
+          <div class="mc-inbox-header">
+            <h2 class="mc-inbox-title">
+              <i class="ti ti-inbox"></i> Action Queue
+            </h2>
+            <div class="mc-feed-filters ui-tabs-list" role="tablist">
+              <button class="toggle-btn active ui-tab" data-filter="all" role="tab">All</button>
+              <button class="toggle-btn ui-tab" data-filter="alert" role="tab">Alerts</button>
+              <button class="toggle-btn ui-tab" data-filter="recommendation" role="tab">Pending</button>
+            </div>
+          </div>
+          <div class="mc-inbox-list" id="mc-inbox-list">
+            <div class="ui-empty">
+              <i class="ti ti-loader ui-empty-icon mc-spin"></i>
+              <p class="ui-empty-title">Loading…</p>
+              <p class="ui-empty-desc">Fetching your team's pipeline.</p>
+            </div>
+          </div>
+        </aside>
+        
+        <!-- Learnings Sidebar -->
+        <aside class="mc-learnings-panel">
+          <div class="mc-inbox-header">
+            <h2 class="mc-inbox-title">
+              <i class="ti ti-bulb"></i> Team Learnings
+            </h2>
+          </div>
+          <div id="mc-team-learnings-list">
+            <div class="ui-empty" style="height:auto;padding:2rem 0">
+              <p class="ui-empty-desc">No patterns detected yet</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- DEAL VIEW -->
+      <div class="mc-view mc-deal-view active" id="mc-deal-view">
+        <div class="mc-deal-header">
+          <h2 class="mc-deal-title" id="mc-workspace-deal-name">Deal Name</h2>
+          <div class="mc-workspace-meta">
+            <span class="ui-badge ui-badge-secondary" id="mc-workspace-arr"></span>
+            <span class="ui-badge ui-badge-outline" id="mc-workspace-stage"></span>
+            <span class="ui-badge ui-badge-outline" id="mc-workspace-rep"></span>
+          </div>
+        </div>
+
+        <div class="mc-deal-body">
+          <aside class="mc-deal-inbox">
+            <div class="mc-inbox-header">
+              <h2 class="mc-inbox-title">
+                <i class="ti ti-activity"></i> Deal Action Queue
+              </h2>
+            </div>
+            <div class="mc-inbox-list" id="mc-deal-inbox-list">
+              <!-- Deal specific alerts go here -->
+            </div>
+          </aside>
+
+          <main class="mc-deal-main">
+            <nav class="mc-deal-workspace-tabs" role="tablist" aria-label="Deal workspace">
+              <button type="button" class="mc-deal-tab active" data-deal-tab="graph" role="tab" aria-selected="true">
+                <i class="ti ti-affiliate"></i> Graph
+              </button>
+              <button type="button" class="mc-deal-tab" data-deal-tab="agent_timeline" role="tab" aria-selected="false">
+                <i class="ti ti-timeline-event"></i> Agent Timeline
+              </button>
+              <button type="button" class="mc-deal-tab" data-deal-tab="evidence" role="tab" aria-selected="false">
+                <i class="ti ti-files"></i> Evidence
+              </button>
+              <button type="button" class="mc-deal-tab" data-deal-tab="timeline" role="tab" aria-selected="false">
+                <i class="ti ti-timeline"></i> Timeline
+              </button>
+            </nav>
+
+            <div class="mc-deal-tab-panels">
+              <section class="mc-deal-tab-panel active" data-deal-panel="graph" role="tabpanel">
+                <div class="ui-card mc-graph-card">
+                  <div class="ui-card-header mc-graph-card-header">
+                    <p class="ui-card-description">Stakeholder relationship graph — click a node for rep CRM agents</p>
+                    <div class="mc-graph-toolbar">
+                      <button class="btn btn-outline btn-sm" id="mc-deal-ai-analysis" type="button">
+                        <i class="ti ti-refresh"></i> Run AI Analysis
+                      </button>
+                      <button class="btn btn-outline btn-sm" id="mc-deal-risk-scan" type="button">
+                        <i class="ti ti-radar-2"></i> Risk Scan
+                      </button>
+                      <button class="btn btn-outline btn-sm" id="mc-graph-builder-btn" type="button">
+                        <i class="ti ti-code-plus"></i> Graph Builder
+                      </button>
+                      <button class="btn btn-outline btn-sm" id="mc-reset-zoom" type="button">
+                        <i class="ti ti-refresh"></i> Reset Zoom
+                      </button>
+                    </div>
+                  </div>
+                  <div class="ui-card-content mc-graph-card-body">
+                    <svg id="mc-graph-svg"></svg>
+                  </div>
+                </div>
+              </section>
+
+              <section class="mc-deal-tab-panel" data-deal-panel="agent_timeline" role="tabpanel" hidden>
+                <div id="mc-agent-timeline-root" class="mc-agent-timeline-root"></div>
+              </section>
+
+              <section class="mc-deal-tab-panel" data-deal-panel="evidence" role="tabpanel" hidden>
+                <div class="ui-card mc-deal-evidence-card">
+                  <div class="ui-card-content mc-deal-evidence-root" id="mc-deal-evidence-root"></div>
+                </div>
+              </section>
+
+              <section class="mc-deal-tab-panel" data-deal-panel="timeline" role="tabpanel" hidden>
+                <div class="ui-card mc-deal-timeline-card">
+                  <div class="ui-card-header">
+                    <p class="ui-card-description">Deal timeline — ingested events in replay order</p>
+                  </div>
+                  <div class="ui-card-content">
+                    <div id="mc-deal-timeline-list">
+                      <div class="ui-empty" style="height:auto;padding:1rem 0">
+                        <p class="ui-empty-desc">Drag the timeline slider to replay events</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </main>
+
+          <aside class="mc-detail-area" id="mc-detail-panel">
+            <div id="mc-detail-content">
+              <div class="ui-empty mc-detail-placeholder">
+                <i class="ti ti-user ui-empty-icon"></i>
+                <p class="ui-empty-desc">Select evidence on the Evidence tab — or click a stakeholder on the Graph tab</p>
+              </div>
+            </div>
+
+            <div class="mc-deal-learnings-section">
+               <h3><i class="ti ti-bulb"></i> Deal Learnings</h3>
+               <div id="mc-deal-learnings-list">
+                 <div class="ui-empty" style="height:auto;padding:1rem 0">
+                   <p class="ui-empty-desc">No learnings identified for this deal</p>
+                 </div>
+               </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- LIVE LANE VIEW -->
+      <div class="mc-view mc-live-lane-view" id="mc-live-lane-view">
+        <div id="mc-live-lane-root" class="mc-live-lane-root"></div>
+      </div>
+
+      <!-- AUDIT VIEW -->
+      <div class="mc-view mc-audit-view" id="mc-audit-view">
+        <main class="mc-inbox-panel" style="border:none;flex:1;max-width:48rem;margin:0 auto;width:100%;border-left:1px solid hsl(var(--border));border-right:1px solid hsl(var(--border));">
+          <div class="mc-inbox-header">
+            <h2 class="mc-inbox-title">
+              <i class="ti ti-history"></i> All Events (Audit Log)
+            </h2>
+            <div class="mc-feed-filters ui-tabs-list" role="tablist">
+              <button class="toggle-btn active ui-tab" data-filter="all" role="tab">All</button>
+              <button class="toggle-btn ui-tab" data-filter="deal_event" role="tab">Deal Events</button>
+            </div>
+          </div>
+          <div class="mc-inbox-list" id="mc-audit-list">
+            <div class="ui-empty">
+              <i class="ti ti-clock-hour-3 ui-empty-icon"></i>
+              <p class="ui-empty-title">No events</p>
+              <p class="ui-empty-desc">Advance the timeline to see raw events</p>
+            </div>
+          </div>
+        </main>
+      </div>
+
+    </div>
+
+    <!-- Sheet overlay + compose drawer -->
+    <div class="ui-sheet-overlay" id="mc-sheet-overlay"></div>
+    <div class="ui-sheet" id="mc-compose-drawer">
+      <div class="ui-sheet-header">
+        <h3 class="ui-sheet-title" id="mc-compose-title">
+          <i class="ti ti-mail-forward"></i> Review Recommendation
+        </h3>
+        <button class="btn btn-outline btn-sm" id="mc-close-compose" aria-label="Close">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+      <div class="ui-sheet-body">
+        <div class="ui-alert ui-alert-destructive" id="mc-compose-alert-info" style="display:none">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="mc-compose-section" id="mc-compose-suggested-section">
+          <label class="ui-label">Team suggested actions</label>
+          <p class="ui-card-description" style="margin-bottom:0.5rem">Select what the team will act on, or add custom guidance below.</p>
+          <div class="mc-compose-suggested-list" id="mc-compose-suggested-actions"></div>
+        </div>
+
+        <div class="mc-compose-section" id="mc-compose-draft-section">
+          <label class="ui-label">Pre-composed draft</label>
+          <div class="ui-muted-box mc-compose-draft-header">
+            <span><strong>To:</strong> <span id="mc-compose-to">Priya R.</span></span>
+            <span><strong>Subject:</strong> <span id="mc-compose-subject">SOC2 Compliance Resources</span></span>
+          </div>
+          <textarea class="textarea-input" id="mc-compose-body" style="min-height:12rem;margin-top:0.5rem;font-family:ui-monospace,monospace;font-size:0.8125rem"></textarea>
+        </div>
+
+        <div class="mc-compose-section" style="margin-top:1rem">
+          <label class="ui-label" for="mc-compose-feedback">Custom team input (optional)</label>
+          <p class="ui-card-description" style="margin-bottom:0.35rem">Add context, overrides, or rationale — merged with selected actions for manager feedback.</p>
+          <textarea class="textarea-input" id="mc-compose-feedback" placeholder="e.g. Skip CFO route — Lisa will escalate through VP Eng instead." style="min-height:5rem;font-size:0.8125rem"></textarea>
+        </div>
+      </div>
+      <div class="ui-sheet-footer mc-compose-actions">
+        <button class="btn btn-primary" id="mc-approve-btn">
+          <i class="ti ti-check"></i> Approve & Send
+        </button>
+        <button class="btn btn-outline" id="mc-route-btn">
+          <i class="ti ti-arrow-forward-up"></i> Route to Rep
+        </button>
+        <button class="btn btn-outline" id="mc-log-response-btn" type="button" hidden>
+          <i class="ti ti-checklist"></i> Log team response
+        </button>
+        <button class="btn btn-outline" id="mc-dismiss-btn" style="border-color:transparent">
+          Dismiss
+        </button>
+      </div>
+    </div>
+
+    <!-- Rep CRM agent sheets (same agents as sales rep view) -->
+    <div class="ui-sheet-overlay" id="mc-rep-overlay"></div>
+
+    <div class="ui-sheet mc-rep-sheet" id="mc-rep-sheet-email">
+      <div class="ui-sheet-header">
+        <h3 class="ui-sheet-title"><i class="ti ti-mail-fast"></i> AI Email Composer</h3>
+        <button class="btn btn-outline btn-sm" id="mc-rep-close-email" type="button"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="ui-sheet-body">
+        <p class="ui-card-description">Recipient: <strong id="mc-rep-email-recipient">—</strong></p>
+        <label class="ui-label">Goal</label>
+        <select class="select-input" id="mc-rep-email-goal">
+          <option value="reengage">Re-engage</option>
+          <option value="intro">Request introduction</option>
+          <option value="share_collateral">Share collateral</option>
+          <option value="followup">Meeting follow-up</option>
+        </select>
+        <label class="ui-label">Tone</label>
+        <select class="select-input" id="mc-rep-email-tone">
+          <option value="csuite">Executive</option>
+          <option value="casual">Casual</option>
+          <option value="technical">Technical</option>
+          <option value="formal">Formal</option>
+        </select>
+        <button class="btn btn-primary" id="mc-rep-generate-email" type="button"><i class="ti ti-wand"></i> Generate AI Draft</button>
+        <div id="mc-rep-email-result" hidden>
+          <div class="ui-muted-box" style="margin-top:0.75rem;font-size:0.8125rem">
+            Subject: <strong id="mc-rep-email-subject">—</strong>
+          </div>
+          <textarea class="textarea-input" id="mc-rep-email-body" style="min-height:10rem;margin-top:0.5rem"></textarea>
+          <div class="mc-rep-sheet-actions">
+            <button class="btn btn-primary btn-sm" id="mc-rep-send-email" type="button"><i class="ti ti-send"></i> Log to CRM</button>
+            <button class="btn btn-outline btn-sm" id="mc-rep-copy-email" type="button"><i class="ti ti-copy"></i> Copy</button>
+            <button class="btn btn-outline btn-sm" id="mc-rep-regenerate-email" type="button"><i class="ti ti-refresh"></i> Regenerate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ui-sheet mc-rep-sheet" id="mc-rep-sheet-collateral">
+      <div class="ui-sheet-header">
+        <h3 class="ui-sheet-title"><i class="ti ti-files"></i> Collateral Matcher</h3>
+        <button class="btn btn-outline btn-sm" id="mc-rep-close-collateral" type="button"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="ui-sheet-body">
+        <p class="ui-card-description">Matches for <strong id="mc-rep-collateral-target">—</strong></p>
+        <div id="mc-rep-collateral-list"></div>
+      </div>
+    </div>
+
+    <div class="ui-sheet mc-rep-sheet" id="mc-rep-sheet-outreach">
+      <div class="ui-sheet-header">
+        <h3 class="ui-sheet-title"><i class="ti ti-timeline"></i> Outreach Plan</h3>
+        <button class="btn btn-outline btn-sm" id="mc-rep-close-outreach" type="button"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="ui-sheet-body">
+        <p class="ui-card-description">Sequence for <strong id="mc-rep-outreach-target">—</strong></p>
+        <div id="mc-rep-outreach-steps" class="mc-rep-outreach-list"></div>
+      </div>
+    </div>
+
+    <div class="ui-sheet mc-rep-sheet" id="mc-rep-sheet-graph">
+      <div class="ui-sheet-header">
+        <h3 class="ui-sheet-title"><i class="ti ti-code-plus"></i> Graph Builder</h3>
+        <button class="btn btn-outline btn-sm" id="mc-rep-close-graph" type="button"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="ui-sheet-body">
+        <p class="ui-card-description">Paste CRM notes or call transcripts — the graph builder agent extracts stakeholders and edges.</p>
+        <textarea class="textarea-input" id="mc-rep-graph-notes" style="min-height:14rem" placeholder="Paste notes here…"></textarea>
+        <button class="btn btn-primary" id="mc-rep-generate-graph" type="button" style="margin-top:0.75rem"><i class="ti ti-wand"></i> Generate Graph</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/manager/main.js"></script>
+</body>
+</html>

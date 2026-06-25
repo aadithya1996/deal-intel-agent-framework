@@ -1,0 +1,50 @@
+{
+  "slippage_detector": {
+    "verdict": "slipping",
+    "severity": "critical",
+    "confidence": 0.84,
+    "summary": "CFO Sarah K. disengaged — budget sync unreplied, close date slipped, finance never re-engaged after pricing pushback",
+    "symptoms": [
+      {
+        "family": "stakeholder_relationships",
+        "suspected_mode": "economic_buyer_never_engaged",
+        "detectability_tier": "A",
+        "stakeholder_id": "cfo",
+        "detail": "Close date pushed May 8; last CFO inbound April 12; budget sync emails unreplied",
+        "citations": ["evt-acme-ext-1", "evt-acme-016", "evt-acme-cfo-ghost"],
+        "confidence": 0.83
+      }
+    ],
+    "suggested_actions": ["Schedule executive ROI session with CFO", "Align finance path before RFP deadline"]
+  },
+  "rep_action_auditor": {
+    "verdict": "action_gap",
+    "severity": "warning",
+    "confidence": 0.69,
+    "summary": "Rep sent budget sync emails but no exec ROI session or multi-thread to CFO logged",
+    "action_type": "RepAction"
+  },
+  "calibration_critic": {
+    "decision": "alert",
+    "severity": "critical",
+    "merged_summary": "Economic buyer disengagement — route through CTO to re-engage CFO before RFP deadline",
+    "recommendation": {
+      "kind": "multithread_nudge",
+      "owner": "ManagerApproval",
+      "audience": "manager",
+      "primary_stakeholder_id": "cfo",
+      "via_stakeholder_id": "cto",
+      "action_text": "Ask Raj M. to nudge Sarah K. on budget path with executive ROI session"
+    }
+  },
+  "feedback_composer": {
+    "kind": "multithread_nudge",
+    "owner": "ManagerApproval",
+    "voice": "rep",
+    "primary_draft": {
+      "to": "Raj M.",
+      "subject": "Quick favor — reconnecting with Sarah K.",
+      "body": "Hi Raj,\n\nSarah has gone quiet on budget syncs since the Q3 freeze — our last inbound from finance was weeks ago and the RFP deadline is Friday. Given your exec relationship, would you be open to a quick nudge to get her back on an ROI session before we miss the window?\n\nBest,\nAlex"
+    }
+  }
+}

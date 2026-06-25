@@ -1,0 +1,19 @@
+/*
+  Deal Intelligence Platform — Unified Shadcn UI Entry Point
+  Import this file in every page: /style.css
+*/
+
+@import url('./src/styles/design-system.css');
+@import url('./src/styles/shadcn-ui.css');
+
+/* Page-level overrides (architecture doc scrolls; manager stays fixed) */
+body.page-scroll {
+  overflow: auto;
+  height: auto;
+  min-height: 100vh;
+}
+
+body.page-fixed {
+  overflow: hidden;
+  height: 100vh;
+}

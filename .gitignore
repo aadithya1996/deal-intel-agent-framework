@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Build output
+dist/
+
+# Generated eval reports
+reports/
+
+# SQLite databases & LangGraph checkpoints
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.cursor/
+*.log
+npm-debug.log*
+
+# Vite cache
+.vite/

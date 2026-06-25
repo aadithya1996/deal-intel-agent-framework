@@ -1,0 +1,49 @@
+{
+  "slippage_detector": {
+    "verdict": "slipping",
+    "severity": "critical",
+    "confidence": 0.87,
+    "summary": "Quote v2 rejected by procurement portal — 15% discount lacks CFO approval before deadline",
+    "symptoms": [
+      {
+        "family": "pricing_commercial",
+        "suspected_mode": "premature_unapproved_discount",
+        "detectability_tier": "A",
+        "stakeholder_id": "proc",
+        "detail": "quote_rejected May 24; resubmission deadline May 28",
+        "citations": ["evt-cs-quote-reject", "evt-cs-016"],
+        "confidence": 0.86
+      }
+    ],
+    "suggested_actions": ["Route discount to CFO for pre-approval", "Resubmit valid quote before portal deadline"]
+  },
+  "rep_action_auditor": {
+    "verdict": "action_gap",
+    "severity": "warning",
+    "confidence": 0.74,
+    "summary": "Discount revised twice but no CFO approval logged after portal rejection",
+    "action_type": "RepAction"
+  },
+  "calibration_critic": {
+    "decision": "alert",
+    "severity": "critical",
+    "merged_summary": "Quote submission failure blocking $850K PO — surface CFO approval draft",
+    "recommendation": {
+      "kind": "internal_nudge",
+      "owner": "ManagerApproval",
+      "audience": "manager",
+      "primary_stakeholder_id": "proc",
+      "action_text": "Route quote to CFO for discount approval before May 28 resubmission"
+    }
+  },
+  "feedback_composer": {
+    "kind": "internal_nudge",
+    "owner": "ManagerApproval",
+    "voice": "rep",
+    "primary_draft": {
+      "to": "Sarah J.",
+      "subject": "CloudSync Quote Approval — 15% Discount Before May 28 Deadline",
+      "body": "Hi Sarah,\n\nProcurement rejected our quote because the 15% discount needs your pre-approval before portal submission. Tom confirmed they can PO same-day once a valid quote is in.\n\nCan we get your sign-off today so we resubmit before the May 28 deadline?\n\nBest,\nMaya"
+    }
+  }
+}

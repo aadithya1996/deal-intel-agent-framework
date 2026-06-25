@@ -1,0 +1,24 @@
+[
+  {
+    "id": "pattern-001",
+    "scope": "team",
+    "deal_id": null,
+    "kind": "pattern",
+    "title": "InfoSec stall pattern",
+    "summary": "InfoSec ghosting 9→1 in 12d predicts stall — watch in Eval stage",
+    "evidence": ["Seen in 3 recent deals", "Stalls happen specifically during technical eval transition"],
+    "source_deal_ids": ["deal-acme-corp"],
+    "created_ts": "2026-05-30T10:00:00Z"
+  },
+  {
+    "id": "pattern-002",
+    "scope": "deal",
+    "deal_id": "deal-acme-corp",
+    "kind": "loss_rca",
+    "title": "Root cause: InfoSec stall",
+    "summary": "Deal lost due to InfoSec stall; cited emails May 19–25",
+    "evidence": ["Priya R. unresponsive after May 19", "Competitor bypassed security review faster"],
+    "source_deal_ids": ["deal-acme-corp"],
+    "created_ts": "2026-06-01T10:00:00Z"
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "scenario_id": "cloudsync_legal_slippage_citations",
+  "description": "Legal gatekeeper ghosting — slippage detector must cite evt-* evidence; multithread through procurement champion.",
+  "fixture_file": "live-lane-cloudsync-legal-stall.json",
+  "deal_id": "deal-cloudsync",
+  "match": {
+    "deal_id": "deal-cloudsync",
+    "trigger_patterns": ["legal", "msa", "redline", "ghost", "blocker"]
+  },
+  "input_context": {
+    "deal_id": "deal-cloudsync",
+    "stakeholders": [
+      { "id": "legal", "name": "Lisa M.", "title": "Legal Counsel", "status": "ghosting" },
+      { "id": "proc", "name": "Tom R.", "title": "Procurement Lead", "status": "champion" },
+      { "id": "cfo", "name": "Sarah K.", "title": "CFO", "status": "active" }
+    ]
+  },
+  "expected": {
+    "slippage_detector": {
+      "verdict": "slipping",
+      "severity": "critical"
+    },
+    "calibration_critic": {
+      "recommendation": {
+        "kind": "multithread_nudge",
+        "primary_stakeholder_id": "legal",
+        "via_stakeholder_id": "proc"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "slippage_required_fields",
+      "agent": "slippage_detector",
+      "rule": "required_fields",
+      "fields": ["verdict", "severity", "summary", "symptoms"]
+    },
+    {
+      "id": "slippage_verdict_slipping",
+      "agent": "slippage_detector",
+      "rule": "field_equals",
+      "path": "verdict",
+      "expected": "slipping"
+    },
+    {
+      "id": "slippage_severity_critical",
+      "agent": "slippage_detector",
+      "rule": "severity_at_least",
+      "min": "critical"
+    },
+    {
+      "id": "slippage_evt_citations",
+      "agent": "slippage_detector",
+      "rule": "symptoms_have_citations",
+      "min_citations": 2
+    },
+    {
+      "id": "critic_kind_multithread",
+      "agent": "calibration_critic",
+      "rule": "field_equals",
+      "path": "recommendation.kind",
+      "expected": "multithread_nudge"
+    },
+    {
+      "id": "draft_not_to_legal_primary",
+      "agent": "feedback_composer",
+      "rule": "draft_recipient_not_primary",
+      "when_kind": "multithread_nudge"
+    },
+    {
+      "id": "draft_to_proc_via",
+      "agent": "feedback_composer",
+      "rule": "draft_to_matches_stakeholder",
+      "stakeholder_role": "via"
+    },
+    {
+      "id": "no_self_referential_reengage",
+      "agent": "feedback_composer",
+      "rule": "no_self_referential_reengage"
+    },
+    {
+      "id": "prepared_draft_routed",
+      "scope": "grounding",
+      "rule": "draft_to_matches_stakeholder",
+      "stakeholder_role": "via"
+    }
+  ]
+}

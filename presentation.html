@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dream Team CRM - Full Presentation</title>
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.36.0/tabler-icons.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --bg-dark: #09090b;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.2);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    body {
+      margin: 0;
+      padding: 60px 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 80px;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 50%, rgba(59, 130, 246, 0.08), transparent 25%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.05), transparent 25%);
+    }
+
+    .slide-container {
+      width: 1200px;
+      min-height: 675px;
+      background: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      padding: 48px 56px;
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+      animation: fadeUp 0.8s ease-out forwards;
+    }
+
+    .slide-container::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 200px;
+      background: var(--accent);
+      filter: blur(120px);
+      opacity: 0.15;
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: var(--accent);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 800;
+      margin: 0 0 12px 0;
+      background: linear-gradient(to right, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    p.subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin: 0;
+      font-weight: 400;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      position: relative;
+      z-index: 10;
+      flex-grow: 1;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+      position: relative;
+      z-index: 10;
+      flex-grow: 1;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card.innovative {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.05) 0%, rgba(15, 23, 42, 0) 100%);
+      border-color: rgba(16, 185, 129, 0.3);
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 16px;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .legacy .card-icon { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+    .innovative .card-icon { background: rgba(16, 185, 129, 0.15); color: var(--accent); box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); }
+    .blue-icon .card-icon { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+    .purple-icon .card-icon { background: rgba(168, 85, 247, 0.15); color: #a855f7; }
+    .orange-icon .card-icon { background: rgba(249, 115, 22, 0.15); color: #f97316; }
+
+    .card h2 { margin: 0; font-size: 22px; font-weight: 600; }
+    .card h3 { margin: 0 0 12px 0; font-size: 18px; color: #fff; }
+    .card p { margin: 0 0 16px 0; font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+
+    ul.features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    ul.features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    ul.features li i {
+      margin-top: 2px;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .legacy ul.features li i { color: #64748b; }
+    .innovative ul.features li i { color: var(--accent); }
+    .innovative ul.features li strong { color: #fff; }
+
+    .bottom-pillars {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 32px;
+      gap: 16px;
+      z-index: 10;
+    }
+
+    .pillar {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pillar i {
+      color: var(--accent);
+      font-size: 24px;
+      background: rgba(16, 185, 129, 0.1);
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    .pillar-text h3 { margin: 0 0 4px 0; font-size: 14px; color: #fff; }
+    .pillar-text p { margin: 0; font-size: 12px; color: var(--text-muted); }
+
+    .stat-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-label { color: var(--text-muted); }
+    .stat-val { font-weight: 600; color: #fff; }
+    .stat-val.pos { color: var(--accent); }
+    .stat-val.neg { color: #ef4444; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1: The Paradigm Shift -->
+  <div class="slide-container">
+    <header>
+      <div class="badge">The Paradigm Shift</div>
+      <h1>From Data Entry to Relationship Intelligence</h1>
+      <p class="subtitle">Why we are moving beyond flat databases to an AI-powered Enterprise Graph.</p>
+    </header>
+
+    <div class="grid-2">
+      <!-- Legacy CRM -->
+      <div class="card legacy">
+        <div class="card-header">
+          <div class="card-icon"><i class="ti ti-database"></i></div>
+          <h2>Traditional CRMs</h2>
+        </div>
+        <ul class="features">
+          <li>
+            <i class="ti ti-x"></i>
+            <div><strong>Flat & Static:</strong> Contacts are stored in isolated rows. It tells you <em>who</em> someone is, but not <em>how much influence</em> they hold.</div>
+          </li>
+          <li>
+            <i class="ti ti-x"></i>
+            <div><strong>Manual Burden:</strong> Requires reps to manually log every email and meeting, leading to biased, delayed, and incomplete data.</div>
+          </li>
+          <li>
+            <i class="ti ti-x"></i>
+            <div><strong>Reactive:</strong> You only know a deal is lost when the rep updates the stage. It acts as a historical ledger, not a predictive tool.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Dream Team CRM -->
+      <div class="card innovative">
+        <div class="card-header">
+          <div class="card-icon"><i class="ti ti-binary-tree"></i></div>
+          <h2>Dream Team CRM</h2>
+        </div>
+        <ul class="features">
+          <li>
+            <i class="ti ti-check"></i>
+            <div><strong>Dynamic Relationships:</strong> Visualizes the informal, dotted-line influence between stakeholders across departments.</div>
+          </li>
+          <li>
+            <i class="ti ti-check"></i>
+            <div><strong>Autonomous Intelligence:</strong> Ingests raw meeting transcripts and emails using LLMs to automatically extract sentiment, blockers, and intent.</div>
+          </li>
+          <li>
+            <i class="ti ti-check"></i>
+            <div><strong>Proactive Execution:</strong> Calculates real-time Heat Scores and actively warns reps about decaying relationships or missing Executive personas.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bottom-pillars">
+      <div class="pillar">
+        <i class="ti ti-brain"></i>
+        <div class="pillar-text">
+          <h3>Perception (LLM)</h3>
+          <p>Understands tone, objections, and hidden context.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <i class="ti ti-math-function"></i>
+        <div class="pillar-text">
+          <h3>State Reactor (Math)</h3>
+          <p>Converts sentiment into stable, deterministic metrics.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <i class="ti ti-broadcast"></i>
+        <div class="pillar-text">
+          <h3>Live Graph (UI)</h3>
+          <p>Instantly repaints the political landscape of the deal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2: The State Reactor -->
+  <div class="slide-container">
+    <header>
+      <div class="badge">Architecture</div>
+      <h1>The State Reactor Engine</h1>
+      <p class="subtitle">A hybrid approach: LLMs for perception, Deterministic Math for predictable execution.</p>
+    </header>
+
+    <div class="grid-3">
+      <div class="card blue-icon">
+        <div class="card-header">
+          <div class="card-icon"><i class="ti ti-chart-arrows"></i></div>
+          <h2>The Heat Score</h2>
+        </div>
+        <p>A deterministic 0.0 to 10.0 scale updated live on every touchpoint.</p>
+        <div class="stat-row">
+          <span class="stat-label">Outbound (We reach out)</span>
+          <span class="stat-val">+2.0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Inbound Positive</span>
+          <span class="stat-val pos">+3.0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Inbound Negative</span>
+          <span class="stat-val neg">-2.0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Inbound Neutral</span>
+          <span class="stat-val">+1.0</span>
+        </div>
+      </div>
+
+      <div class="card purple-icon">
+        <div class="card-header">
+          <div class="card-icon"><i class="ti ti-activity"></i></div>
+          <h2>Multi-Dimensional Weights</h2>
+        </div>
+        <p>Not all interactions are equal. The State Reactor weights every action.</p>
+        <div class="stat-row">
+          <span class="stat-label">Meetings & Calls</span>
+          <span class="stat-val">2.0x Impact</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Emails</span>
+          <span class="stat-val">1.0x Impact</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Slack / Teams</span>
+          <span class="stat-val">0.5x Impact</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Sentiment Scale</span>
+          <span class="stat-val">-1.0 to +1.0</span>
+        </div>
+      </div>
+
+      <div class="card orange-icon">
+        <div class="card-header">
+          <div class="card-icon"><i class="ti ti-bell-ringing"></i></div>
+          <h2>Status & Recency Decay</h2>
+        </div>
+        <p>A contact transitions between 5 states: Champion, Neutral, At-Risk, Ghosting, Unengaged.</p>
+        <ul class="features" style="gap:10px; margin-top:8px">
+          <li><i class="ti ti-point" style="color:var(--text-muted)"></i><span style="font-size:13px"><strong>Re-engagement:</strong> Outbound moves Ghosting -> Neutral.</span></li>
+          <li><i class="ti ti-point" style="color:var(--text-muted)"></i><span style="font-size:13px"><strong>Earning Champions:</strong> Positive inbound moves Neutral -> Champion.</span></li>
+          <li><i class="ti ti-point" style="color:var(--text-muted)"></i><span style="font-size:13px"><strong>Time Decay:</strong> 14+ days of silence triggers a 'Stale Relationship' AI sweep alert.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3: The Autonomous Graph -->
+  <div class="slide-container">
+    <header>
+      <div class="badge">Visualization</div>
+      <h1>Autonomous Graph Builder</h1>
+      <p class="subtitle">Translating raw text into a living political map of the enterprise.</p>
+    </header>
+
+    <div class="grid-2">
+      <div class="card innovative" style="background: var(--card-bg);">
+        <div class="card-header">
+          <div class="card-icon"><i class="ti ti-axis-x"></i></div>
+          <h2>Dynamic Node Placement</h2>
+        </div>
+        <p style="margin-bottom:20px">The AI deterministically plots coordinates based on profile and deal state:</p>
+        <ul class="features">
+          <li>
+            <i class="ti ti-arrow-bar-up" style="color:#a855f7"></i>
+            <div><strong>Y-Axis (Hierarchy):</strong> Vertical placement is dictated by Seniority. C-Suite sits at the top, VPs upper-middle, Directors lower-middle, ICs at the bottom.</div>
+          </li>
+          <li>
+            <i class="ti ti-arrow-bar-right" style="color:#3b82f6"></i>
+            <div><strong>X-Axis (Engagement):</strong> Horizontal placement is dictated by Status. Ghosting is far left. Champions are pulled to the far right (closest to the deal).</div>
+          </li>
+          <li>
+            <i class="ti ti-ripple" style="color:var(--accent)"></i>
+            <div><strong>Node Aura (Intensity):</strong> The glowing ring physically pulses to represent the live Heat Score.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card innovative" style="background: var(--card-bg);">
+        <div class="card-header">
+          <div class="card-icon"><i class="ti ti-vector-bezier"></i></div>
+          <h2>Influence & Politics (Edges)</h2>
+        </div>
+        <p style="margin-bottom:20px">The lines connecting stakeholders expose hidden political leverage:</p>
+        <ul class="features">
+          <li>
+            <i class="ti ti-minus" style="color:#fff"></i>
+            <div><strong>Reporting (Solid):</strong> Traditional direct manager/report relationships.</div>
+          </li>
+          <li>
+            <i class="ti ti-minus" style="color:#94a3b8"></i>
+            <div><strong>Formal (Solid):</strong> Contractual or cross-departmental authority (e.g., CFO gates Procurement).</div>
+          </li>
+          <li>
+            <i class="ti ti-dots" style="color:var(--accent)"></i>
+            <div><strong>Informal (Dashed):</strong> Backdoor channels, advisory roles, or high-trust opinions (e.g., CTO asking an IC for advice).</div>
+          </li>
+          <li>
+            <i class="ti ti-alert-circle" style="color:#ef4444"></i>
+            <div><strong>Blocked Paths:</strong> If an edge connects to someone who is Ghosting, it turns red to visually flag a blocked path of influence.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

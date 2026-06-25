@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Demo Ingestion Playground</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; background: #0a0a0a; color: #fff; padding: 2rem; margin: 0; }
+    .container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+    textarea { width: 100%; height: 200px; background: #1a1a1a; color: #eee; border: 1px solid #333; padding: 1rem; border-radius: 8px; font-family: monospace; resize: vertical; }
+    button { background: #6d28d9; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    button:hover { background: #5b21b6; }
+    button.reset { background: #b91c1c; }
+    button.reset:hover { background: #991b1b; }
+    select { padding: 0.5rem; background: #1a1a1a; color: white; border: 1px solid #333; border-radius: 6px; }
+    .logs { background: #111; border: 1px solid #333; border-radius: 8px; padding: 1rem; height: 300px; overflow-y: auto; font-family: monospace; font-size: 13px; color: #10b981; }
+    .header-row { display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-row">
+      <h2><span style="color:#6d28d9">⚡️</span> Demo Ingestion Playground</h2>
+      <button class="reset" id="reset-btn">Reset Database to Original State</button>
+    </div>
+
+    <div>
+      <label>Target Deal:</label>
+      <select id="deal-select">
+        <option value="deal-acme-corp">Acme Corp</option>
+        <option value="deal-cloudsync">CloudSync</option>
+        <option value="deal-techflow">TechFlow Inc.</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Mock Email / Meeting Transcript:</label>
+      <textarea id="mock-input" placeholder="Paste a mock email reply from Sarah (CFO) complaining about budget..."></textarea>
+      <div style="margin-top: 1rem;">
+        <button id="ingest-btn">Send to Background Pipeline</button>
+      </div>
+    </div>
+
+    <div>
+      <h3>Background Worker Live Logs (SSE)</h3>
+      <div class="logs" id="logs-container">
+        <div>Waiting for background worker events...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ingestBtn = document.getElementById('ingest-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const logsContainer = document.getElementById('logs-container');
+    const mockInput = document.getElementById('mock-input');
+    const dealSelect = document.getElementById('deal-select');
+
+    function logMessage(msg) {
+      const el = document.createElement('div');
+      el.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      logsContainer.appendChild(el);
+      logsContainer.scrollTop = logsContainer.scrollHeight;
+    }
+
+    // Connect to SSE
+    const sse = new EventSource('/api/stream');
+    sse.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      if (data.type === 'connected') {
+        logMessage('Connected to SSE Stream.');
+      } else if (data.type === 'graph_update') {
+        logMessage(`✅ WORKER DONE: ${data.message} | Score: ${data.newScore} | Status: ${data.newStatus}`);
+      }
+    };
+
+    ingestBtn.addEventListener('click', async () => {
+      const text = mockInput.value.trim();
+      if (!text) return alert("Paste some text first");
+      
+      const dealId = dealSelect.value;
+      logMessage(`Submitting to API for deal ${dealId}...`);
+      
+      const res = await fetch(`/api/deals/${dealId}/ingest`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rawNotes: text, channel: 'email', direction: 'inbound' })
+      });
+      
+      if (res.status === 202) {
+        logMessage(`HTTP 202: Accepted into queue. Background worker will process shortly.`);
+        mockInput.value = '';
+      } else {
+        logMessage(`ERROR: ${await res.text()}`);
+      }
+    });
+
+    resetBtn.addEventListener('click', async () => {
+      if (!confirm("Reset database to original demo state? All current edits will be lost.")) return;
+      logMessage("Resetting database...");
+      
+      const res = await fetch(`/api/reset`, { method: 'POST' });
+      if (res.ok) {
+        logMessage("✅ Database Reset complete! Go check your main UI.");
+      } else {
+        logMessage(`ERROR Resetting: ${await res.text()}`);
+      }
+    });
+  </script>
+</body>
+</html>

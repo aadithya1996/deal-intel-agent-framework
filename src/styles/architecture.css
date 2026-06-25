@@ -1,0 +1,212 @@
+.arch-page {
+  min-height: 100vh;
+  background: hsl(var(--background));
+}
+
+.arch-main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.arch-hero {
+  margin-bottom: 2.5rem;
+}
+
+.arch-hero h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.arch-hero p {
+  font-size: 1.0625rem;
+  color: hsl(var(--muted-foreground));
+  max-width: 640px;
+  line-height: 1.6;
+}
+
+.arch-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.arch-section {
+  margin-bottom: 2.5rem;
+}
+
+.arch-section h2 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.arch-section h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.arch-section p,
+.arch-section li {
+  font-size: 0.9375rem;
+  color: hsl(var(--foreground));
+  line-height: 1.65;
+}
+
+.arch-section ul,
+.arch-section ol {
+  padding-left: 1.25rem;
+  margin: 0.75rem 0;
+}
+
+.arch-section li {
+  margin-bottom: 0.35rem;
+}
+
+.arch-callout {
+  border-left: 3px solid hsl(var(--primary));
+  background: hsl(var(--muted) / 0.5);
+  padding: 1rem 1.25rem;
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+  margin: 1rem 0;
+  font-size: 0.9375rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.arch-diagram {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+}
+
+.arch-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 1rem 0;
+}
+
+.arch-flow-step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.arch-flow-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 2rem;
+}
+
+.arch-flow-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  border: 2px solid hsl(var(--background));
+  box-shadow: 0 0 0 2px hsl(var(--primary));
+}
+
+.arch-flow-line {
+  width: 2px;
+  flex: 1;
+  min-height: 1.5rem;
+  background: hsl(var(--border));
+  margin: 4px 0;
+}
+
+.arch-flow-step:last-child .arch-flow-line {
+  display: none;
+}
+
+.arch-flow-body {
+  padding-bottom: 1.25rem;
+  flex: 1;
+}
+
+.arch-flow-body strong {
+  display: block;
+  font-size: 0.9375rem;
+  margin-bottom: 0.25rem;
+}
+
+.arch-flow-body span {
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.arch-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+@media (max-width: 640px) {
+  .arch-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.arch-lane {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--border-radius-lg);
+  padding: 1rem;
+  background: hsl(var(--card));
+}
+
+.arch-lane-live {
+  border-top: 3px solid #3b82f6;
+}
+
+.arch-lane-retro {
+  border-top: 3px solid #8b5cf6;
+}
+
+.arch-lane h4 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.arch-lane ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.arch-lane li {
+  font-size: 0.875rem;
+  padding: 0.25rem 0;
+}
+
+.arch-state-block {
+  margin: 1rem 0;
+}
+
+.arch-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid hsl(var(--border));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.arch-footer p {
+  font-size: 0.8125rem;
+  color: hsl(var(--muted-foreground));
+}

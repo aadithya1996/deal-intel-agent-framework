@@ -1,0 +1,338 @@
+{
+  "deal_id": "deal-techflow",
+  "deal_name": "TechFlow Inc.",
+  "rep_id": "rep-sam",
+  "events": [
+    {
+      "id": "evt-tf-001",
+      "source": "crm",
+      "event_type": "stage_changed",
+      "ts": "2026-03-20T09:00:00Z",
+      "actor": "Sam W.",
+      "payload": { "from_stage": null, "to_stage": "Discovery", "amount": 2100000 }
+    },
+    {
+      "id": "evt-tf-002",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-03-20T09:30:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "cto", "name": "Robert K.", "title": "CTO", "department": "Engineering" }
+    },
+    {
+      "id": "evt-tf-003",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-03-20T09:35:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "vp_eng", "name": "Susan B.", "title": "VP Engineering", "department": "Engineering" }
+    },
+    {
+      "id": "evt-tf-004",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-03-20T09:40:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "lead_eng", "name": "Mike D.", "title": "Lead Engineer", "department": "Engineering" }
+    },
+    {
+      "id": "evt-tf-005",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-03-25T14:00:00Z",
+      "actor": "Robert K.",
+      "payload": { "participants": ["Robert K.", "Sam W."], "duration_min": 30 },
+      "derived": { "sentiment": "neutral", "key_topics": ["partner referral", "high-level vision"] }
+    },
+    {
+      "id": "evt-tf-006",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-04-01T10:00:00Z",
+      "actor": "Sam W.",
+      "payload": { "to": "Susan B.", "subject": "Kickoff Meeting Request" }
+    },
+    {
+      "id": "evt-tf-007",
+      "source": "crm",
+      "event_type": "meeting_scheduled",
+      "ts": "2026-04-10T09:00:00Z",
+      "actor": "Sam W.",
+      "payload": { "with": "Susan B.", "scheduled_for": "2026-04-15T14:00:00Z" }
+    },
+    {
+      "id": "evt-tf-008",
+      "source": "crm",
+      "event_type": "meeting_cancelled",
+      "ts": "2026-04-15T13:30:00Z",
+      "actor": "Susan B.",
+      "payload": { "reason": "Internal conflict - rescheduling" }
+    },
+    {
+      "id": "evt-tf-009",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-04-20T15:00:00Z",
+      "actor": "Mike D.",
+      "payload": { "participants": ["Mike D.", "Sam W."], "duration_min": 45 },
+      "derived": { "sentiment": "very_positive", "key_topics": ["product trial", "time savings", "deployment docs"] }
+    },
+    {
+      "id": "evt-tf-010",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-04-25T10:00:00Z",
+      "actor": "Sam W.",
+      "payload": { "to": "Susan B.", "subject": "Rescheduling Kickoff - New Times" }
+    },
+    {
+      "id": "evt-tf-011",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-05-01T09:00:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "cfo", "name": "Evelyn W.", "title": "CFO", "department": "Finance" }
+    },
+    {
+      "id": "evt-tf-stage-inf",
+      "source": "crm",
+      "event_type": "stage_changed",
+      "ts": "2026-05-02T09:00:00Z",
+      "actor": "Sam W.",
+      "payload": { "from_stage": "Discovery", "to_stage": "Evaluating", "note": "No MAP, no EB meeting on file" },
+      "derived": { "failure_families": ["Sales process / motion"] }
+    },
+    {
+      "id": "evt-tf-detractor-1",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-05-03T09:00:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "vp_ops", "name": "Dana P.", "title": "VP Ops", "department": "Operations", "status": "at-risk" },
+      "derived": { "failure_families": ["Internal consensus"] }
+    },
+    {
+      "id": "evt-tf-012",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-05-01T09:05:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "sec", "name": "Jim H.", "title": "Dir InfoSec", "department": "InfoSec" }
+    },
+    {
+      "id": "evt-tf-013",
+      "source": "crm",
+      "event_type": "meeting_cancelled",
+      "ts": "2026-05-05T13:00:00Z",
+      "actor": "Susan B.",
+      "payload": { "reason": "No-show - no response" }
+    },
+    {
+      "id": "evt-tf-014",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-05-10T10:00:00Z",
+      "actor": "Sam W.",
+      "payload": { "to": "Susan B.", "subject": "Following up: Discovery Sync" }
+    },
+    {
+      "id": "evt-tf-015",
+      "source": "email",
+      "event_type": "email_received",
+      "ts": "2026-05-15T09:12:00Z",
+      "actor": "Jim H.",
+      "payload": { "from": "Jim H.", "subject": "SOC2 Documentation Request", "thread_id": "thread-tf-001" },
+      "derived": { "sentiment": "neutral" }
+    },
+    {
+      "id": "evt-tf-016",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-05-20T10:00:00Z",
+      "actor": "Mike D.",
+      "payload": { "participants": ["Mike D.", "Sam W."], "duration_min": 40 },
+      "derived": { "sentiment": "very_positive", "key_topics": ["enterprise deployment", "20 hours/week savings"], "failure_families": ["Stakeholder / relationships"] }
+    },
+    {
+      "id": "evt-tf-value-1",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-05-22T14:00:00Z",
+      "actor": "Evelyn W.",
+      "payload": { "participants": ["Evelyn W.", "Sam W."], "duration_min": 20 },
+      "derived": { "sentiment": "neutral", "key_topics": ["no Q3 mandate", "reorg"], "failure_families": ["Value / business case"] }
+    },
+    {
+      "id": "evt-tf-comp-1",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-05-23T11:00:00Z",
+      "actor": "Mike D.",
+      "payload": { "participants": ["Mike D.", "Sam W."], "duration_min": 25 },
+      "derived": { "sentiment": "neutral", "competitor_mention": "IncumbentCo", "key_topics": ["bake-off", "good enough"], "failure_families": ["Competitive"] }
+    },
+    {
+      "id": "evt-tf-vp-ghost",
+      "source": "crm",
+      "event_type": "stakeholder_updated",
+      "ts": "2026-05-23T12:00:00Z",
+      "actor": "system",
+      "payload": {
+        "stakeholder_id": "vp_eng",
+        "status": "ghosting",
+        "heat_score": 0.8,
+        "last_touchpoint": "2nd no-show — unreplied since May 10"
+      }
+    },
+    {
+      "id": "evt-tf-alert-exec",
+      "source": "system",
+      "event_type": "alert_raised",
+      "ts": "2026-05-23T17:00:00Z",
+      "actor": "system",
+      "payload": {
+        "alert_id": "alert-tf-exec-1",
+        "severity": "critical",
+        "kind": "executive_disengagement",
+        "summary": "Executive sponsor Susan B. no-showed twice; CFO Evelyn has no Q3 mandate — economic buyer disengaged before competitive bake-off.",
+        "stakeholder_id": "vp_eng",
+        "evidence": [
+          "Meeting no-show May 5 — Susan B. cancelled 30 min before start",
+          "CFO call May 22 — no Q3 mandate, reorg may deprioritize",
+          "IC champion Mike D. active but cannot unlock VP/CFO meetings"
+        ]
+      }
+    },
+    {
+      "id": "evt-tf-rec-exec",
+      "source": "system",
+      "event_type": "recommendation_made",
+      "ts": "2026-05-23T17:05:00Z",
+      "actor": "system",
+      "payload": {
+        "recommendation_id": "rec-tf-exec-1",
+        "alert_id": "alert-tf-exec-1",
+        "kind": "reactive_email",
+        "audience": "manager",
+        "rep_id": "rep-sam",
+        "text": "Re-engage executive sponsor — request VP/CFO alignment session before bake-off decision",
+        "draft": {
+          "to": "Susan B.",
+          "subject": "TechFlow Executive Alignment — 20 Minutes Before Bake-Off",
+          "body": "Hi Susan,\n\nMike's team is seeing strong trial results, but we haven't connected since the rescheduled kickoff. Evelyn mentioned Q3 priorities may shift — I'd like 20 minutes with you to align on eval success criteria before the IncumbentCo bake-off moves forward.\n\nWould Thursday or Friday work for a brief exec sync?\n\nBest,\nSam"
+        },
+        "status": "awaiting_approval"
+      }
+    },
+    {
+      "id": "evt-tf-quote-1",
+      "source": "cpq",
+      "event_type": "quote_sent",
+      "ts": "2026-05-24T10:00:00Z",
+      "actor": "Sam W.",
+      "payload": { "amount": 2100000, "version": 1, "quote": { "version": 1, "amount": 2100000, "discount_pct": 0, "term": "3-year", "status": "sent" } },
+      "derived": { "failure_families": ["Pricing / commercial", "Sales process / motion"] }
+    },
+    {
+      "id": "evt-tf-comp-quote",
+      "source": "cpq",
+      "event_type": "competitive_quote_received",
+      "ts": "2026-05-24T14:00:00Z",
+      "actor": "Robert K.",
+      "payload": {
+        "competitor": "IncumbentCo",
+        "their_amount": 1638000,
+        "our_amount": 2100000,
+        "delta_pct": -22,
+        "scope_match": true,
+        "note": "Procurement asked us to rebid — IncumbentCo matched scope at 22% lower"
+      },
+      "derived": { "failure_families": ["Competitive", "Pricing / commercial"], "suspected_mode": "undercut_on_price" }
+    },
+    {
+      "id": "evt-tf-017",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-05-25T14:00:00Z",
+      "actor": "Sam W.",
+      "payload": { "to": "Robert K.", "subject": "Executive Briefing Request" }
+    },
+    {
+      "id": "evt-tf-018",
+      "source": "system",
+      "event_type": "alert_raised",
+      "ts": "2026-05-25T16:00:00Z",
+      "actor": "system",
+      "payload": {
+        "alert_id": "alert-tf-1",
+        "severity": "critical",
+        "kind": "competitive_pricing_gap",
+        "summary": "IncumbentCo undercut our quote by 22% ($1.64M vs $2.1M). Procurement requested rebid — no VP-approved counter yet.",
+        "stakeholder_id": "cfo",
+        "evidence": [
+          "competitive_quote_received May 24 — IncumbentCo at $1.638M",
+          "Our quote at list price with no counter-offer logged",
+          "Robert K. asked for apples-to-apples pricing by May 27"
+        ]
+      }
+    },
+    {
+      "id": "evt-tf-019",
+      "source": "system",
+      "event_type": "recommendation_made",
+      "ts": "2026-05-25T16:05:00Z",
+      "actor": "system",
+      "payload": {
+        "recommendation_id": "rec-tf-1",
+        "alert_id": "alert-tf-1",
+        "kind": "internal_nudge",
+        "audience": "manager",
+        "rep_id": "rep-sam",
+        "text": "Escalate competitive counter-pricing — request VP discount authority to match IncumbentCo scope",
+        "draft": {
+          "to": "Evelyn W.",
+          "subject": "TechFlow Competitive Rebid — IncumbentCo 22% Below Our Quote",
+          "body": "Hi Evelyn,\n\nProcurement shared IncumbentCo's rebid at $1.64M against our $2.1M proposal for the same scope. Robert asked for a competitive counter by May 27.\n\nCan we schedule 20 minutes to discuss a structured counter that protects margin while closing the gap?\n\nBest,\nSam"
+        },
+        "status": "awaiting_approval"
+      }
+    },
+    {
+      "id": "evt-tf-020",
+      "source": "crm",
+      "event_type": "deal_closed_lost",
+      "ts": "2026-06-08T09:00:00Z",
+      "actor": "Sam W.",
+      "payload": { "reason": "Lost on price — IncumbentCo 22% lower, no competitive counter submitted" }
+    },
+    {
+      "id": "evt-tf-021",
+      "source": "system",
+      "event_type": "loss_rca",
+      "ts": "2026-06-09T10:00:00Z",
+      "actor": "system",
+      "payload": {
+        "pattern_id": "pat-tf-rca-1",
+        "scope": "deal",
+        "title": "Root cause: competitive pricing gap",
+        "summary": "Deal lost when IncumbentCo undercut 22% and no VP-approved counter was submitted before rebid deadline",
+        "evidence": ["competitive_quote_received May 24", "List-price quote with no counter", "Champion active but CFO never engaged on pricing"]
+      }
+    },
+    {
+      "id": "evt-tf-022",
+      "source": "system",
+      "event_type": "pattern_written",
+      "ts": "2026-06-09T10:05:00Z",
+      "actor": "system",
+      "payload": {
+        "pattern_id": "pat-team-3",
+        "scope": "team",
+        "title": "Competitive rebid without counter-pricing",
+        "summary": "When competitor undercuts >15% in bake-off, pre-approve counter band before rebid deadline — not after",
+        "evidence": ["TechFlow + 2 similar losses", "IC champion heat does not offset pricing gap"],
+        "source_deal_ids": ["deal-techflow"]
+      }
+    }
+  ]
+}

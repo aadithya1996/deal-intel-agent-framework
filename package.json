@@ -1,0 +1,32 @@
+{
+  "name": "deal-intel-agent-framework",
+  "private": false,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node server/index.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "verify:demo": "node scripts/verify-demo-catalog.js",
+    "eval:agents": "node scripts/run-agent-eval.js",
+    "eval:agents:latest": "node scripts/run-agent-eval.js --latest-run"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.2.0",
+    "@langchain/langgraph": "^1.4.4",
+    "@langchain/langgraph-checkpoint-sqlite": "^1.0.3",
+    "@langchain/openai": "^1.5.1",
+    "better-sqlite3": "^11.10.0",
+    "cors": "^2.8.6",
+    "d3": "^7.9.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "pdfkit": "^0.19.1",
+    "uuid": "^14.0.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "vite": "^5.2.11"
+  }
+}

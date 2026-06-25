@@ -1,0 +1,50 @@
+{
+  "slippage_detector": {
+    "verdict": "slipping",
+    "severity": "critical",
+    "confidence": 0.86,
+    "summary": "Executive sponsor Susan B. ghosting — CFO Evelyn has no Q3 mandate; IC champion cannot unlock economic buyer",
+    "symptoms": [
+      {
+        "family": "stakeholder_relationships",
+        "suspected_mode": "economic_buyer_never_engaged",
+        "detectability_tier": "A",
+        "stakeholder_id": "vp_eng",
+        "detail": "2nd no-show May 5; CFO call May 22 — no Q3 mandate",
+        "citations": ["evt-tf-013", "evt-tf-value-1", "evt-tf-vp-ghost"],
+        "confidence": 0.85
+      }
+    ],
+    "suggested_actions": ["Request executive alignment session with Susan B.", "Loop CFO on eval success criteria before bake-off"]
+  },
+  "rep_action_auditor": {
+    "verdict": "action_gap",
+    "severity": "warning",
+    "confidence": 0.71,
+    "summary": "Rep emailing IC champion but no executive multi-thread logged after VP no-shows",
+    "action_type": "RepAction"
+  },
+  "calibration_critic": {
+    "decision": "alert",
+    "severity": "critical",
+    "merged_summary": "Executive disengagement — route through engineering champion to re-engage VP sponsor before bake-off",
+    "recommendation": {
+      "kind": "multithread_nudge",
+      "owner": "ManagerApproval",
+      "audience": "manager",
+      "primary_stakeholder_id": "vp_eng",
+      "via_stakeholder_id": "lead_eng",
+      "action_text": "Ask Mike D. to nudge Susan B. for exec alignment before IncumbentCo bake-off"
+    }
+  },
+  "feedback_composer": {
+    "kind": "multithread_nudge",
+    "owner": "ManagerApproval",
+    "voice": "rep",
+    "primary_draft": {
+      "to": "Mike D.",
+      "subject": "Quick favor — reconnecting with Susan B.",
+      "body": "Hi Mike,\n\nSusan has gone quiet after two rescheduled exec syncs — we haven't connected since the kickoff. Given your rapport on the engineering side, would you be open to a quick nudge to get her back in the loop before the IncumbentCo bake-off?\n\nHappy to share talking points if helpful.\n\nBest,\nSam"
+    }
+  }
+}

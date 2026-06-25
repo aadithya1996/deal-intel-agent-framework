@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture — Deal Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/src/styles/architecture.css">
+</head>
+<body class="page-scroll arch-page">
+
+  <header class="ui-site-header">
+    <div class="ui-site-nav">
+      <a href="/manager.html" class="ui-nav-link"><i class="ti ti-chart-dots-3"></i> Manager Console</a>
+      <a href="/architecture.html" class="ui-nav-link active"><i class="ti ti-book-2"></i> Architecture</a>
+    </div>
+    <a href="/manager.html" class="btn btn-primary btn-sm">
+      <i class="ti ti-player-play"></i> Open Demo
+    </a>
+  </header>
+
+  <main class="arch-main">
+
+    <section class="arch-hero">
+      <h1>Deal Intelligence Platform</h1>
+      <p>
+        A multi-agent system that watches B2B deals as they evolve, surfaces risk to sales managers,
+        and drafts rep actions — always with human approval before anything is sent.
+      </p>
+      <div class="arch-meta">
+        <span class="ui-badge ui-badge-secondary">Event-sourced</span>
+        <span class="ui-badge ui-badge-secondary">LangGraph agents</span>
+        <span class="ui-badge ui-badge-secondary">4-hop timeline</span>
+        <span class="ui-badge ui-badge-outline">Human-in-the-loop</span>
+      </div>
+      <p style="margin-top:1rem;font-size:0.9rem;color:hsl(var(--muted-foreground))">
+        Architecture overview: <a href="/architecture.html" style="color:hsl(var(--primary))">architecture.html</a>
+      </p>
+    </section>
+
+    <!-- 1. Thought Process -->
+    <section class="arch-section ui-card">
+      <div class="ui-card-header">
+        <h2 class="ui-card-title">1. Thought process</h2>
+        <p class="ui-card-description">Why this system exists and how we approached the design</p>
+      </div>
+      <div class="ui-card-content">
+        <h3>The problem</h3>
+        <p>
+          B2B deals fail quietly. CRM stages advance while evidence rots — a champion goes cold,
+          InfoSec stalls, a rep stops multi-threading. Managers discover problems too late, and
+          post-mortems rarely produce transferable learnings.
+        </p>
+
+        <h3>Design goals</h3>
+        <ul>
+          <li><strong>Detect slippage early</strong> — stage vs. evidence divergence, not just pipeline hygiene.</li>
+          <li><strong>Explain every alert</strong> — cited evidence, traceable through named agents.</li>
+          <li><strong>Never auto-send</strong> — managers approve all outbound actions; reps execute through the same gate.</li>
+          <li><strong>Demo from blank state</strong> — a timeline slider with <strong>4 ingest hops</strong> replays deal history deterministically (per-run catalog + hop plan).</li>
+          <li><strong>One manager console</strong> — cross-rep activity feed, alerts, and recommendations in a single view.</li>
+        </ul>
+
+        <div class="arch-callout">
+          <strong>Key insight:</strong> Running an LLM on every deal every hour is wasteful.
+          Cheap SQL detectors produce <em>candidate</em> signals at gather time; LLM agents run only when the timeline ingests new events for a deal.
+          That boundary is the cost/recall lever.
+        </div>
+
+        <h3>Why multi-agent (not one monolith)</h3>
+        <p>Four forces compel separation:</p>
+        <ol>
+          <li><strong>Cost</strong> — detectors filter before LLM judgment fires.</li>
+          <li><strong>Reasoning mode</strong> — live detection, loss RCA, cross-deal learning, and email composition need different prompts, models, and eval criteria.</li>
+          <li><strong>Governance</strong> — rep-action auditing needs separate guardrails from deal-level slippage detection.</li>
+          <li><strong>Traceability</strong> — leaders ask "why did this alert fire?" A graph of specialists produces auditable traces.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 2. System Architecture -->
+    <section class="arch-section ui-card">
+      <div class="ui-card-header">
+        <h2 class="ui-card-title">2. User Experience &amp; Information Architecture</h2>
+        <p class="ui-card-description">Two-level Manager Console</p>
+      </div>
+      <div class="ui-card-content">
+        <p>
+          The Manager Console separates concerns into two explicit views while keeping one manager login and one app shell.
+        </p>
+
+        <div class="ui-pre">
+[ManagerConsole Shell] Header + global timeline slider
+       ├── [Manager Team View] - default landing
+       │    ├── Action Queue - prioritized
+       │    ├── Deal Portfolio table
+       │    ├── Team snapshot
+       │    └── Team Learnings panel
+       └── [Deal View] - drill-down
+            ├── Deal header: stage, ARR, rep, risk
+            ├── Deal-scoped timeline
+            ├── Stakeholder graph
+            ├── Deal action queue
+            └── Deal Learnings section
+        </div>
+
+        <h3>Action taxonomy</h3>
+        <p>The manager sees all actionable items (ManagerApproval, RepAction, RepFeedback) consolidated in the Action Queue.</p>
+        
+        <h3>Learnings</h3>
+        <p>Learnings come from the retro lane and feed back into live detectors. Team learnings show cross-deal patterns, while Deal learnings show loss RCA and deal-specific anti-patterns.</p>
+      </div>
+    </section>
+
+    <!-- 3. System Architecture -->
+    <section class="arch-section ui-card">
+      <div class="ui-card-header">
+        <h2 class="ui-card-title">3. System architecture</h2>
+        <p class="ui-card-description">Event log as truth; everything else is derived</p>
+      </div>
+      <div class="ui-card-content">
+        <div class="ui-pre">SOURCES          INGEST         TRUTH           DERIVED VIEWS        AGENTS              UI
+────────         ───────        ──────          ─────────────      ──────────          ────────
+CRM webhook  ─┐                ┌─────────┐    contacts           Timeline sync       Manager Console
+Email        ─┼─▶ normalizer ─▶│ EVENT   │──▶ relationship_edges (rule-based)       · Action Queue
+Calls        ─┤   + extract    │ LOG     │    heat / alerts       Live lane (LangGraph) · timeline slider
+CPQ          ─┘                └─────────┘    activity_feed      · gather (SQL)        · stakeholder graph
+                               │         │    pattern_library    · deal_referee        · compose drawer
+                               ▼         │    deal_agent_state    · critic → compose    · eval PDF at close
+                         demo_catalog    │                         Retro lane
+                         demo_catalog_hops                         · loss RCA
+                         (4 hops/run)                              · learning synth
+                                                               stakeholder-grounding
+                                                               (+ HITL interrupt → gated write)</div>
+
+        <h3>Load-bearing principles</h3>
+        <div class="ui-table-wrap">
+          <table class="ui-table">
+            <thead>
+              <tr>
+                <th>Principle</th>
+                <th>What it means</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Event-sourced</td>
+                <td>Every signal becomes an immutable event keyed by <span class="ui-code">deal_id + ts</span>. Heat, graph, alerts are materialized views.</td>
+              </tr>
+              <tr>
+                <td>Two lanes</td>
+                <td>Live monitoring (per-deal, real-time) and retrospective learning (post-close, cross-deal) are separate agent subgraphs.</td>
+              </tr>
+              <tr>
+                <td>Wide read, single write</td>
+                <td>All agents read freely. Only <span class="ui-code">gated_write</span> after manager Approve sends outbound email — everything else is read-only or internal events.</td>
+              </tr>
+              <tr>
+                <td>Context assembled, not stored</td>
+                <td>Each run calls <span class="ui-code">gatherContext()</span> — SQL over ingested events + <span class="ui-code">deal_agent_state</span>. No per-agent chat memory; HITL feedback is re-read from the event log.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Data sources → events</h3>
+        <div class="ui-table-wrap">
+          <table class="ui-table">
+            <thead>
+              <tr><th>Source</th><th>Arrives as</th><th>Extracted at ingest</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>CRM</td><td>Webhook</td><td>Stage, amount, owner, stakeholders</td></tr>
+              <tr><td>Email</td><td>Webhook</td><td>Thread, body chunks, reply latency</td></tr>
+              <tr><td>Calls</td><td>Post-call publish</td><td>Sentiment, competitors, objections (LLM once)</td></tr>
+              <tr><td>CPQ</td><td>Webhook</td><td>Quote version, discount, approver</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Agent Architecture -->
+    <section class="arch-section ui-card">
+      <div class="ui-card-header">
+        <h2 class="ui-card-title">4. Multi-agent architecture</h2>
+        <p class="ui-card-description">LangGraph supervised graph — not a chatty swarm</p>
+      </div>
+      <div class="ui-card-content">
+        <p>
+          Orchestration uses <strong>LangGraph</strong>: typed shared state, conditional edges,
+          checkpointing for human gates, and separate compiled subgraphs for live vs. retro lanes.
+        </p>
+
+        <div class="arch-grid-2">
+          <div class="arch-lane arch-lane-live">
+            <h4>Live lane (event-driven)</h4>
+            <ul>
+              <li><strong>Gather</strong> — SQL context assembly (no LLM); detector signals + manager_feedback</li>
+              <li><strong>Deal referee</strong> — combined stakeholder scan + slippage + rep audit (<strong>gpt-4o</strong>, one call per hop)</li>
+              <li><strong>Calibration critic</strong> — suppresses false positives; routes alert vs clear/monitor</li>
+              <li><strong>Feedback composer</strong> — drafts emails/cadences; <strong>grounding layer</strong> enforces recipient routing</li>
+              <li><strong>emit → hitl_gate</strong> — recommendation + interrupt; resume → gated_write or post_hitl_finalize</li>
+              <li><strong>Deal health check</strong> — post-HITL pass updates <span class="ui-code">deal_agent_state</span></li>
+            </ul>
+          </div>
+          <div class="arch-lane arch-lane-retro">
+            <h4>Retro lane (post-close only)</h4>
+            <ul>
+              <li><strong>Loss RCA</strong> — cited root cause for lost deals (<code>retro-lane-runner.js</code>)</li>
+              <li><strong>Learning synthesizer</strong> — cross-deal patterns → library</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Live lane graph wiring</h3>
+        <div class="ui-pre">START → gather (SQL context, no LLM)
+              ↓
+        deal_referee (profiles + slippage + rep audit + issue tracking)
+              ↓
+        calibration_critic
+              ↓ alert                    ↓ clear / monitor
+        feedback_composer                  END
+              ↓
+        emit_recommendation (alert_raised + recommendation_made)
+              ↓
+        hitl_gate (LangGraph interrupt + SqliteSaver checkpoint)
+              ↓ manager approve | dismiss | route
+        gated_write | post_hitl_finalize
+              ↓
+        END
+
+        deal_health_check runs after HITL resume (outside graph)</div>
+
+        <h3 style="margin-top:1.25rem">Timeline slider — 4 ingest hops</h3>
+        <p>Each demo run stores exactly <strong>4 hop boundaries</strong> in <span class="ui-code">demo_catalog_hops</span> (Day 0 + 4 advances). Hops are spaced so each advance ingests a substantive CRM batch and triggers background agent work. Hop 1–3: live lane; hop 4: deal close + retro lane.</p>
+        <h3 style="margin-top:1.25rem">Event-driven triggers (demo)</h3>
+        <p>Each timeline advance ingests CRM/comm events up to the hop boundary. <strong>One live-lane run per deal</strong> with new events in the window — not gated on catalog <span class="ui-code">alert_raised</span> beats alone. Catalog alert beats enrich simulated LLM fixtures and HITL narrative.</p>
+        <div class="ui-table-wrap">
+          <table class="ui-table">
+            <thead>
+              <tr><th>Deal</th><th>Hop 2 alert (example)</th><th>Hop 3 alert (example)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>TechFlow</td><td>Executive disengagement (VP ghosting)</td><td>Competitive pricing gap</td></tr>
+              <tr><td>Acme</td><td>Security / RFP compliance gap</td><td>RFP submission failure</td></tr>
+              <tr><td>CloudSync</td><td>Legal MSA ghosting</td><td>Quote portal rejection</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="arch-callout" style="margin-top:1rem">
+          <strong>Trigger gating:</strong> Referee runs on every ingested event batch per deal (max one run per advance). While a recommendation is <span class="ui-code">awaiting_approval</span>, further runs for that deal are skipped. Manager resolves HITL with optional <span class="ui-code">resolution_notes</span> → <span class="ui-code">manager_feedback</span> event + deal health check.
+        </div>
+
+        <div class="ui-alert ui-alert-destructive" style="margin-top:1rem">
+          <div>
+            <div class="ui-alert-title">Governance rule</div>
+            <div class="ui-alert-description">
+              All detection agents are read-only. The only external write path is <span class="ui-code">gated_write</span> after manager <strong>Approve</strong> at <span class="ui-code">hitl_gate</span> — graph resumes via LangGraph checkpoint, then emits <span class="ui-code">email_sent</span>. Dismiss/route paths log feedback without sending.
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:1.5rem">Deal failure / slippage taxonomy</h3>
+        <p>Each failure family maps to observable signals and an owning agent. Prompts live in <span class="ui-code">server/llm/langgraph-prompts.js</span>.</p>
+        <div class="ui-table-wrap">
+          <table class="ui-table">
+            <thead>
+              <tr><th>Failure family</th><th>Specific modes</th><th>What appears in the event data</th><th>Owner / when</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Stakeholder / relationship</td><td>single-threading; "coach" mistaken for a champion; champion cooling; champion departs the company; economic buyer never engaged; late skeptic enters</td><td>one engaged contact in a late stage; heat decay on a key node; org-chart gaps; status flips to ghosting; a late stakeholder_added re-opening settled topics</td><td>Slippage + rep auditor / live</td></tr>
+              <tr><td>Blocker / gatekeeper stall</td><td>InfoSec, Legal, Procurement, IT not engaged when the stage demands it; blocker ghosting</td><td>a required persona missing or heat-collapsing late; an open review ticket aging past threshold</td><td>Slippage / live</td></tr>
+              <tr><td>Value / business case</td><td>no compelling event (the real #1 — "no decision"); weak/unquantified ROI; deprioritized in a budget squeeze; champion can't sell it internally</td><td>no close-plan or urgency in events; long age without stage progression; "we're not sure we need this now" on calls</td><td>Slippage (weak) + RCA / mostly RCA</td></tr>
+              <tr><td>Pricing / commercial</td><td>sticker shock; budget freeze; procurement discount war; pricing-model mismatch; multi-year commitment fear</td><td>pricing objection in a transcript; quote_revised loops; discount events; CPQ stalls after quote_sent</td><td>Slippage (content) + RCA / live + RCA</td></tr>
+              <tr><td>Competitive</td><td>incumbent/status-quo preferred; undercut on price; "column fodder"; competitor has the relationship</td><td>a competitor named in a transcript; feature-gap objections; sudden cooling right after a bake-off</td><td>Slippage (content) + RCA / live + RCA</td></tr>
+              <tr><td>Sales process / motion</td><td>stage inflation ("happy ears"); skipped discovery; no mutual action plan; lapsed follow-up; premature proposal; rep turnover mid-cycle</td><td>stage advanced without supporting activity; outbound with no inbound; reply lapses beyond threshold; owner change</td><td>Rep auditor + slippage / live</td></tr>
+              <tr><td>Technical / product fit</td><td>bad/generic demo; failed POC; integration or security gap; SOC 2 / data-residency fail</td><td>negative post-demo sentiment; eval success criteria unmet; a security review that stalls</td><td>Slippage (content) + RCA / live + RCA</td></tr>
+              <tr><td>Buyer confidence / trust</td><td>implementation-risk fear; reference gap; vendor-viability doubt; slow vendor responsiveness; overpromise → skepticism</td><td>hesitancy/reassurance-seeking language on calls; repeated "can you prove…" asks; the rep's own slow responses</td><td>Slippage (content) + RCA / live + RCA</td></tr>
+              <tr><td>Internal consensus</td><td>buying-committee paralysis; a single detractor vetoes; no agreement on the problem itself</td><td>many stakeholders, none converging; a node flips hostile; contradictory signals across people</td><td>Slippage + RCA / live + RCA</td></tr>
+              <tr><td>External / timing</td><td>reorg; M&amp;A; macro budget cut; fiscal-year slip</td><td>a leadership-change event; a sudden freeze; repeated close-date pushes with no other cause</td><td>RCA only — never rep-actionable</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="arch-callout" style="margin-top:1rem">
+          <strong>Three structural rules in prompts:</strong>
+          (1) <em>Symptom vs root cause</em> — live agents report symptoms + suspected mode (low–medium confidence); only Loss RCA asserts primary cause.
+          (2) <em>Detectability tiers</em> — A structural, B time-series, C content (needs ingest extraction), D loss-only.
+          (3) <em>Fairness boundary</em> — rep auditor uses an explicit allowlist; external/timing is structurally barred.
+        </div>
+
+        <h3 style="margin-top:1.5rem">Human-in-the-loop (manager weighs in)</h3>
+        <p><strong>Supported flow:</strong> Live lane — <span class="ui-code">gather → referee → critic → compose → emit → hitl_gate → resume → health check</span></p>
+        <div class="ui-pre">Timeline advance ingests CRM events
+  → one referee run per deal with new events (incremental context from deal_agent_state)
+  → gather → referee → critic → compose → emit → hitl_gate (interrupt)
+  → Manager Compose Drawer: Approve | Dismiss | Route + resolution_notes
+  → POST /manager/inbox/:id/action → resume → manager_feedback + optional email_sent
+  → deal_health_check updates deal_agent_state.deal_health_status
+  → Resolve HITL → advance again → second warning can surface
+
+Retro lane (loss_rca, pattern_written): runs ONLY on deal_closed_lost/won via retro-lane-runner — NOT during mid-deal referee runs</div>
+        <p style="margin-top:0.75rem">Setup: <a href="/SETUP.md" style="color:hsl(var(--primary))">SETUP.md</a> · HITL: <span class="ui-code">GET /api/demo/hitl-flow</span></p>
+        <ul>
+          <li><strong>Timeline sync</strong> — rule-based (<span class="ui-code">timeline-agent-sync.js</span>): which deal gets a live run; skips if HITL pending</li>
+          <li><strong>Slippage detector</strong> — folded into referee; symptoms + suspected_mode + <span class="ui-code">evt-*</span> citations</li>
+          <li><strong>Rep-action auditor</strong> — folded into referee; allowlist-only procedural gaps</li>
+          <li><strong>Calibration critic</strong> — precision over recall; picks play kind (<span class="ui-code">multithread_nudge</span>, <span class="ui-code">reactive_email</span>, …)</li>
+          <li><strong>Feedback composer</strong> — customer-facing draft; grounding layer fixes routing before HITL</li>
+          <li><strong>Loss RCA</strong> — confirmed primary cause post-close</li>
+          <li><strong>Learning synthesizer</strong> — team patterns → <span class="ui-code">pattern_library</span> + <span class="ui-code">pattern_written</span> events</li>
+          <li><strong>Demo data builder</strong> — LLM-authored timelines + <span class="ui-code">demo_catalog_hops</span> (4 hops per run)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Agent Handoff & Data Transfer -->
+    <section class="arch-section ui-card">
+      <div class="ui-card-header">
+        <h2 class="ui-card-title">5. Agent handoff &amp; data transfer</h2>
+        <p class="ui-card-description">How agents pass state — and how human approval pauses/resumes the run</p>
+      </div>
+      <div class="ui-card-content">
+
+        <h3>Handoff = shared state mutation (not agent-to-agent chat)</h3>
+        <p>
+          Agents do not message each other. Each LangGraph node reads and writes
+          <span class="ui-code">LiveLaneState</span> (<span class="ui-code">server/agents/langgraph/live-lane-graph.js</span>).
+          Conditional edges route on critic decision and manager action.
+        </p>
+
+        <div class="arch-state-block">
+          <div class="ui-pre">LiveLaneState (key fields) {
+  deal_id, sim_now, trigger_reason, beat_kind, trigger_event_ids[],
+  context,              // gather output — events, stakeholders, manager_feedback
+  referee, slippage, rep_audit, risk_profiles[],
+  critic, composer,
+  alert_id, recommendation_id, langgraph_thread_id,
+  manager_action, edited_draft, resolution_notes,
+  agent_trace[],          // incremental node status for UI + pipeline eval
+  post_events[]           // email_sent, manager_feedback after resume
+}</div>
+        </div>
+
+        <p style="margin-top:0.75rem"><strong>Durable memory</strong> (cross-run): <span class="ui-code">deal_agent_state</span> (open/resolved issues, last_run_ts, deal_health) + <span class="ui-code">events</span> (including <span class="ui-code">manager_feedback</span>). Gather re-assembles context each hop — no LLM chat history.</p>
+
+        <h3>Step-by-step handoff</h3>
+        <div class="arch-flow">
+          <div class="arch-flow-step">
+            <div class="arch-flow-marker"><div class="arch-flow-dot"></div><div class="arch-flow-line"></div></div>
+            <div class="arch-flow-body">
+              <strong>1. START → gather</strong>
+              <span>SQL snapshot: recent_events, stakeholders, graph_edges, detector_signals, manager_feedback, deal_health from <span class="ui-code">deal_agent_state</span>.</span>
+            </div>
+          </div>
+          <div class="arch-flow-step">
+            <div class="arch-flow-marker"><div class="arch-flow-dot"></div><div class="arch-flow-line"></div></div>
+            <div class="arch-flow-body">
+              <strong>2. gather → deal_referee</strong>
+              <span>Incremental referee input (events since last_run_ts). Outputs slippage, rep_audit, stakeholder profiles; refreshes context.</span>
+            </div>
+          </div>
+          <div class="arch-flow-step">
+            <div class="arch-flow-marker"><div class="arch-flow-dot"></div><div class="arch-flow-line"></div></div>
+            <div class="arch-flow-body">
+              <strong>3. deal_referee → calibration_critic</strong>
+              <span>Critic merges signals; decision = alert | monitor | clear. Updates open/resolved issues in <span class="ui-code">deal_agent_state</span>.</span>
+            </div>
+          </div>
+          <div class="arch-flow-step">
+            <div class="arch-flow-marker"><div class="arch-flow-dot"></div><div class="arch-flow-line"></div></div>
+            <div class="arch-flow-body">
+              <strong>4. critic → composer OR END</strong>
+              <span>Alert path: composer produces <span class="ui-code">primary_draft</span> + kind. Clear/monitor: graph ends (no HITL).</span>
+            </div>
+          </div>
+          <div class="arch-flow-step">
+            <div class="arch-flow-marker"><div class="arch-flow-dot"></div><div class="arch-flow-line"></div></div>
+            <div class="arch-flow-body">
+              <strong>5. compose → emit → hitl_gate (PAUSE)</strong>
+              <span>Persists <span class="ui-code">alert_raised</span> + <span class="ui-code">recommendation_made</span>. <span class="ui-code">interrupt()</span> + SqliteSaver checkpoint; run status <span class="ui-code">waiting</span>.</span>
+            </div>
+          </div>
+          <div class="arch-flow-step">
+            <div class="arch-flow-marker"><div class="arch-flow-dot"></div></div>
+            <div class="arch-flow-body">
+              <strong>6. Manager action → resume</strong>
+              <span><span class="ui-code">Command({ resume })</span> → gated_write (approve + email_sent) or post_hitl_finalize (dismiss/route + manager_feedback event).</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>Three database layers during a run</h3>
+        <div class="ui-table-wrap">
+          <table class="ui-table">
+            <thead>
+              <tr><th>Layer</th><th>Table(s)</th><th>Role</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Truth</td>
+                <td><span class="ui-code">events</span></td>
+                <td>Append-only log: CRM, email, alert_raised, recommendation_made, manager_feedback, email_sent, loss_rca, pattern_written</td>
+              </tr>
+              <tr>
+                <td>Agent memory</td>
+                <td><span class="ui-code">deal_agent_state</span>, <span class="ui-code">deal_agent_runs</span>, <span class="ui-code">recommendations</span></td>
+                <td>Incremental referee state, per-run trace, HITL drafts and status</td>
+              </tr>
+              <tr>
+                <td>HITL checkpoint</td>
+                <td>LangGraph <span class="ui-code">SqliteSaver</span> + <span class="ui-code">agent_checkpoints</span></td>
+                <td>Paused thread at hitl_gate — resume without re-running referee</td>
+              </tr>
+              <tr>
+                <td>Derived / UI</td>
+                <td><span class="ui-code">contacts</span>, <span class="ui-code">alerts</span>, <span class="ui-code">activity_feed</span>, <span class="ui-code">pattern_library</span></td>
+                <td>Graph, Action Queue, Team Learnings — materialized for manager console</td>
+              </tr>
+              <tr>
+                <td>Demo replay</td>
+                <td><span class="ui-code">demo_catalog_events</span>, <span class="ui-code">demo_catalog_hops</span></td>
+                <td>Per-run timeline catalog; exactly 4 hop boundaries for the slider</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Manager HITL loop (activity feed)</h3>
+        <div class="ui-pre">Timeline advance → ingest events → live lane runs → emit recommendation
+    → alert + draft in Action Queue (awaiting_approval)
+    → manager reviews in Compose Drawer (+ optional resolution_notes)
+    → Approve  → resume → gated_write → email_sent event
+    → Dismiss / Route → post_hitl_finalize → manager_feedback event
+    → deal_health_check updates deal_agent_state
+    → Resolve HITL → advance to next hop → second alert can surface</div>
+      </div>
+    </section>
+
+    <!-- 6. Current demo implementation -->
+    <section class="arch-section ui-card">
+      <div class="ui-card-header">
+        <h2 class="ui-card-title">6. Current demo (this repo)</h2>
+        <p class="ui-card-description">What is implemented today vs. target architecture</p>
+      </div>
+      <div class="ui-card-content">
+        <div class="ui-table-wrap">
+          <table class="ui-table">
+            <thead>
+              <tr><th>Component</th><th>Status</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Manager Console UI</td><td><span class="ui-badge ui-badge-secondary">Built</span></td><td>Team view, Deal view, Audit view, compose drawer</td></tr>
+              <tr><td>Event log + replay</td><td><span class="ui-badge ui-badge-secondary">Built</span></td><td>Per-run <span class="ui-code">demo_catalog_events</span> + <strong>4 hops</strong> in <span class="ui-code">demo_catalog_hops</span>; forward-only advance</td></tr>
+              <tr><td>Dual alert beats + HITL queue</td><td><span class="ui-badge ui-badge-secondary">Built</span></td><td>2 triggers/deal; sequential runs; pending approval blocks next beat</td></tr>
+              <tr><td>Learnings integration</td><td><span class="ui-badge ui-badge-secondary">Built</span></td><td><span class="ui-code">pattern_library</span> via retro fixture ingest on <span class="ui-code">deal_closed_lost</span></td></tr>
+              <tr><td>LangGraph live lane</td><td><span class="ui-badge ui-badge-secondary">Built</span></td><td>gather → referee (gpt-4o) → critic → compose → emit → hitl_gate; incremental <span class="ui-code">agent_trace</span></td></tr>
+              <tr><td>HITL resume (checkpoint)</td><td><span class="ui-badge ui-badge-secondary">Built</span></td><td><span class="ui-code">interrupt()</span> at hitl_gate; manager feedback + deal health check</td></tr>
+              <tr><td>Retro lane + eval</td><td><span class="ui-badge ui-badge-secondary">Built</span></td><td><span class="ui-code">retro-lane-runner.js</span> on close; end-of-demo PDF eval report + LLM judge verdict</td></tr>
+              <tr><td>Agent eval framework</td><td><span class="ui-badge ui-badge-secondary">Built</span></td><td>Golden assertions, pipeline dimensions, strong-tier eval judge — see section 7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:1rem">
+          Run the demo: <span class="ui-code">npm run server</span> + <span class="ui-code">npm run dev</span>,
+          then open <a href="/manager.html" style="color:hsl(var(--primary))">Manager Console</a> at port <strong>5173</strong>.
+          <br><br>
+          <strong>Agent Timeline (deal view):</strong>
+          open a deal → <strong>Agent Timeline</strong> tab — vertical run history with expandable agent steps and HITL links.
+          <br><br>
+          <strong>Demo walkthrough:</strong>
+          See <a href="/SETUP.md" style="color:hsl(var(--primary))">SETUP.md</a> for running the demo locally.
+          <br><br>
+          <strong>Typical single-deal arc (TechFlow):</strong>
+          <br>1. Start demo wizard → land on deal workspace with empty Action Queue.
+          <br>2. Advance hops 1–2 — referee runs; graph populates; first HITL alert on hop 2 → approve/dismiss.
+          <br>3. Advance hop 3 — second alert beat → resolve HITL again.
+          <br>4. Advance hop 4 — deal closes → retro lane (RCA + team pattern) → <strong>eval PDF modal</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. Agent evaluation framework -->
+    <section class="arch-section ui-card">
+      <div class="ui-card-header">
+        <h2 class="ui-card-title">7. Agent evaluation framework</h2>
+        <p class="ui-card-description">Regression tests for the live-lane pipeline — goldens, pipeline dimensions, and LLM judge</p>
+      </div>
+      <div class="ui-card-content">
+
+        <h3>What are the eval agents?</h3>
+        <p>
+          Eval is a <strong>post-run quality layer</strong> separate from the deal agents themselves. After a timeline advance
+          (live lane) or deal close (retro lane), the platform scores the most recent <span class="ui-code">deal_agent_runs</span>
+          row against fixed invariants and pipeline structure.
+        </p>
+        <div class="ui-table-wrap">
+          <table class="ui-table">
+            <thead>
+              <tr><th>Component</th><th>Role</th><th>Uses LLM?</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ui-code">agent_eval</span> (rule engine)</td>
+                <td>Runs golden assertions + pipeline checks in <span class="ui-code">server/evals/</span></td>
+                <td>No — deterministic rules</td>
+              </tr>
+              <tr>
+                <td><span class="ui-code">eval_judge</span></td>
+                <td>Strong-model verdict at end of eval: scores, what to change, what NOT to change</td>
+                <td>Yes — <strong>gpt-4o</strong> (<span class="ui-code">OPENAI_MODEL_EVAL_JUDGE</span>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The agents under test are the live-lane graph: <strong>gather → referee → calibration critic → feedback composer → emit → hitl_gate</strong>,
+          plus <strong>stakeholder-grounding</strong> (<span class="ui-code">preparePrimaryDraft</span>).
+          Eval does not re-run them; it inspects stored outputs, fixtures, trace, and DB citations.
+        </p>
+
+        <h3 style="margin-top:1.25rem">Golden scenarios — what was added and why</h3>
+        <p>
+          Goldens live in <span class="ui-code">packages/evals/goldens/*.json</span>. Each encodes a high-impact HITL failure mode
+          as machine-checkable assertions (not brittle full-text snapshots).
+        </p>
+        <div class="ui-table-wrap">
+          <table class="ui-table">
+            <thead>
+              <tr><th>Golden</th><th>Scenario</th><th>Why it exists</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ui-code">techflow_exec_multithread</span><br><em>e.g., Executive / VP ghosting</em></td>
+                <td>High-level executive ghosting → route through active lower-level champion</td>
+                <td>Prevents self-referential drafts (asking a ghosting contact to re-engage themselves) and enforces <span class="ui-code">multithread_nudge</span> kind</td>
+              </tr>
+              <tr>
+                <td><span class="ui-code">cloudsync_legal_slippage_citations</span><br><em>e.g., Blocker / Legal ghosting</em></td>
+                <td>Late-stage gatekeeper stall with objective evidence</td>
+                <td>Critical slippage must cite exact <span class="ui-code">evt-*</span> IDs; validates routing via an active proxy (like a procurement champion)</td>
+              </tr>
+              <tr>
+                <td><span class="ui-code">acme_rfp_reactive_email</span><br><em>e.g., Urgent Security RFP</em></td>
+                <td>Urgent deadline with an unengaged primary contact</td>
+                <td>When via=null, draft goes directly to the at-risk primary without injecting proxy recipients</td>
+              </tr>
+              <tr>
+                <td><span class="ui-code">imbalance_multithread_route</span><br><em>e.g., Outbound-heavy communication</em></td>
+                <td>High outbound ratio to an unengaged decision maker</td>
+                <td>Draft recipient must not be the imbalanced/ghosting contact when routing through the graph</td>
+              </tr>
+              <tr>
+                <td><span class="ui-code">manager_feedback_context</span><br><em>e.g., Post-HITL follow-up</em></td>
+                <td>Second warning surfaces after a manager's prior intervention</td>
+                <td>Gather must include prior <span class="ui-code">manager_feedback</span> events for the referee on resume</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:1.25rem">Pipeline dimensions — why each eval was added</h3>
+        <div class="ui-table-wrap">
+          <table class="ui-table">
+            <thead>
+              <tr><th>Dimension</th><th>What it checks</th><th>Why it matters</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Input handoff</strong></td>
+                <td>Gather loaded events, stakeholders, trigger events, manager feedback into referee context</td>
+                <td>Referee cannot judge engagement decay or HITL resume without correct incremental context</td>
+              </tr>
+              <tr>
+                <td><strong>Job to be done</strong></td>
+                <td>Slippage verdict → critic decision → composer kind alignment</td>
+                <td>Core demo contract: detect symptom, pick play, produce approvable draft</td>
+              </tr>
+              <tr>
+                <td><strong>Outcome alignment</strong></td>
+                <td>Draft fields vs evidence citations and alert outcome</td>
+                <td>Manager trust — drafts must match cited events and intended recipient</td>
+              </tr>
+              <tr>
+                <td><strong>Agent handoff</strong></td>
+                <td>LangGraph node order, critic→composer handoff, <span class="ui-code">hitl_gate</span> interrupt</td>
+                <td>Traceability and HITL pause — graph must not skip compose or auto-send</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="arch-callout" style="margin-top:1rem">
+          <strong>Scoring model:</strong> Each golden assertion and pipeline check is <strong>boolean</strong> pass/fail.
+          Dimension scores are weighted percentages for reporting; <strong>pipeline pass requires every check green</strong>.
+          Retro lane runs skip live pipeline dimensions (expected — judge marks as what NOT to change).
+        </div>
+
+        <div class="arch-callout" style="margin-top:1rem">
+          <strong>Retro vs live caveat:</strong> Pipeline dimensions apply to <em>live-lane</em> runs only.
+          Retro runs (<span class="ui-code">deal_closed_lost</span>) execute loss RCA + learning synthesis — pipeline handoff checks
+          will fail by design. The eval judge marks those as <em>what NOT to change</em>.
+        </div>
+
+        <h3 style="margin-top:1.25rem">Where to read results</h3>
+        <ul>
+          <li><strong>Manager Console</strong> — When the deal closes, a modal opens with the comprehensive eval summary and a <strong>Download PDF</strong> button</li>
+          <li><strong>CLI</strong> — <span class="ui-code">npm run eval:agents</span> (fixture baseline) · <span class="ui-code">npm run eval:agents:latest</span> (last DB run)</li>
+          <li><strong>Reports</strong> — <span class="ui-code">reports/agent-eval-latest.json</span> + timestamped PDF and Markdown</li>
+          <li><strong>Eval reports</strong> — generated at deal close under <span class="ui-code">reports/</span> (gitignored)</li>
+        </ul>
+
+        <div class="ui-pre">Prompt iteration loop:
+  1. Run the full demo through deal close → review the PDF eval report
+  2. Read dimension scores + golden failures + LLM judge "what to change"
+  3. Edit langgraph-prompts.js and/or packages/fixtures/llm/live-lane-*.json
+  4. Re-run npm run eval:agents until goldens green
+  5. Respect judge "what NOT to change" — avoid over-correcting working routing</div>
+      </div>
+    </section>
+
+    <footer class="arch-footer">
+      <p>Deal Intelligence Platform — interview project architecture reference</p>
+      <p style="margin-top:0.5rem;font-size:0.85rem"><a href="/SETUP.md" style="color:hsl(var(--primary))">Setup guide</a> · <a href="/architecture.html" style="color:hsl(var(--primary))">Architecture</a></p>
+      <a href="/manager.html" class="btn btn-outline btn-sm"><i class="ti ti-arrow-left"></i> Back to Console</a>
+    </footer>
+
+  </main>
+</body>
+</html>

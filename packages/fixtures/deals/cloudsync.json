@@ -1,0 +1,322 @@
+{
+  "deal_id": "deal-cloudsync",
+  "deal_name": "CloudSync",
+  "rep_id": "rep-maya",
+  "events": [
+    {
+      "id": "evt-cs-001",
+      "source": "crm",
+      "event_type": "stage_changed",
+      "ts": "2026-03-10T09:00:00Z",
+      "actor": "Maya P.",
+      "payload": { "from_stage": null, "to_stage": "Discovery", "amount": 850000 }
+    },
+    {
+      "id": "evt-cs-002",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-03-10T09:30:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "cfo", "name": "Sarah J.", "title": "CFO", "department": "Finance" }
+    },
+    {
+      "id": "evt-cs-003",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-03-10T09:35:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "vpe", "name": "David L.", "title": "VP Eng", "department": "Engineering" }
+    },
+    {
+      "id": "evt-cs-004",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-03-15T14:00:00Z",
+      "actor": "David L.",
+      "payload": { "participants": ["David L.", "Maya P."], "duration_min": 50 },
+      "derived": { "sentiment": "very_positive", "key_topics": ["technical pilot", "integration"] }
+    },
+    {
+      "id": "evt-cs-005",
+      "source": "crm",
+      "event_type": "stage_changed",
+      "ts": "2026-03-25T09:00:00Z",
+      "actor": "Maya P.",
+      "payload": { "from_stage": "Discovery", "to_stage": "Evaluating" }
+    },
+    {
+      "id": "evt-cs-006",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-03-25T09:30:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "proc", "name": "Tom R.", "title": "Dir Procurement", "department": "Procurement" }
+    },
+    {
+      "id": "evt-cs-007",
+      "source": "crm",
+      "event_type": "stakeholder_added",
+      "ts": "2026-03-25T09:35:00Z",
+      "actor": "system",
+      "payload": { "stakeholder_id": "legal", "name": "Lisa M.", "title": "Legal Counsel", "department": "Legal" }
+    },
+    {
+      "id": "evt-cs-008",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-04-05T15:00:00Z",
+      "actor": "David L.",
+      "payload": { "participants": ["David L.", "Nisha K.", "Maya P."], "duration_min": 35 },
+      "derived": { "sentiment": "positive", "key_topics": ["security review", "pilot results"] }
+    },
+    {
+      "id": "evt-cs-009",
+      "source": "crm",
+      "event_type": "stage_changed",
+      "ts": "2026-04-15T09:00:00Z",
+      "actor": "Maya P.",
+      "payload": { "from_stage": "Evaluating", "to_stage": "Technical Eval" }
+    },
+    {
+      "id": "evt-cs-010",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-04-20T10:00:00Z",
+      "actor": "Maya P.",
+      "payload": { "to": "Lisa M.", "subject": "MSA Template for Review" }
+    },
+    {
+      "id": "evt-cs-011",
+      "source": "crm",
+      "event_type": "stage_changed",
+      "ts": "2026-05-01T09:00:00Z",
+      "actor": "Maya P.",
+      "payload": { "from_stage": "Technical Eval", "to_stage": "Procurement" }
+    },
+    {
+      "id": "evt-cs-012",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-05-05T10:00:00Z",
+      "actor": "Maya P.",
+      "payload": { "to": "Lisa M.", "subject": "Follow-up: MSA Redlines Status" }
+    },
+    {
+      "id": "evt-cs-013",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-05-10T14:00:00Z",
+      "actor": "Maya P.",
+      "payload": { "to": "Lisa M.", "subject": "Checking in: Legal Review" }
+    },
+    {
+      "id": "evt-cs-014",
+      "source": "email",
+      "event_type": "email_sent",
+      "ts": "2026-05-16T10:00:00Z",
+      "actor": "Maya P.",
+      "payload": { "to": "Lisa M.", "subject": "MSA Template & Direct Call Offer" }
+    },
+    {
+      "id": "evt-cs-015",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-05-20T15:00:00Z",
+      "actor": "Sarah J.",
+      "payload": { "participants": ["Sarah J.", "Tom R.", "Maya P."], "duration_min": 25 },
+      "derived": { "sentiment": "positive", "key_topics": ["budget ready", "waiting on legal"] }
+    },
+    {
+      "id": "evt-cs-016",
+      "source": "email",
+      "event_type": "email_received",
+      "ts": "2026-05-25T09:12:00Z",
+      "actor": "Tom R.",
+      "payload": { "from": "Tom R.", "subject": "Vendor Setup Portal Links", "thread_id": "thread-cs-001", "body": "Maya — vendor portal is set up. We can PO same day once Legal returns redlines. Lisa is the only blocker." },
+      "derived": { "sentiment": "positive", "failure_families": ["Blocker / gatekeeper stall"] }
+    },
+    {
+      "id": "evt-cs-quote-1",
+      "source": "cpq",
+      "event_type": "quote_sent",
+      "ts": "2026-05-02T11:00:00Z",
+      "actor": "Maya P.",
+      "payload": { "amount": 850000, "discount_pct": 5, "version": 1, "quote": { "version": 1, "amount": 850000, "discount_pct": 5, "term": "2-year", "status": "sent" } },
+      "derived": { "failure_families": ["Pricing / commercial"] }
+    },
+    {
+      "id": "evt-cs-quote-2",
+      "source": "cpq",
+      "event_type": "quote_revised",
+      "ts": "2026-05-18T14:00:00Z",
+      "actor": "Maya P.",
+      "payload": { "amount": 722500, "discount_pct": 15, "version": 2, "from_amount": 850000, "quote": { "version": 2, "amount": 722500, "discount_pct": 15, "term": "2-year", "status": "revised" } },
+      "derived": { "failure_families": ["Pricing / commercial"] }
+    },
+    {
+      "id": "evt-cs-quote-reject",
+      "source": "cpq",
+      "event_type": "quote_rejected",
+      "ts": "2026-05-24T11:00:00Z",
+      "actor": "Tom R.",
+      "payload": {
+        "quote_version": 2,
+        "amount": 722500,
+        "discount_pct": 15,
+        "reason": "Discount exceeds rep authority — CFO pre-approval required before portal submission",
+        "portal_status": "rejected",
+        "required_approver": "Sarah J.",
+        "resubmission_deadline": "2026-05-28"
+      },
+      "derived": { "failure_families": ["Pricing / commercial"], "suspected_mode": "premature_unapproved_discount" }
+    },
+    {
+      "id": "evt-cs-comp-1",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-05-22T11:00:00Z",
+      "actor": "David L.",
+      "payload": { "participants": ["David L.", "Maya P."], "duration_min": 30 },
+      "derived": { "sentiment": "neutral", "key_topics": ["incumbent renewal", "legal friction"], "competitor_mention": "Legacy Vendor", "failure_families": ["Competitive", "Buyer confidence / trust"] }
+    },
+    {
+      "id": "evt-cs-legal-ghost",
+      "source": "crm",
+      "event_type": "stakeholder_updated",
+      "ts": "2026-05-23T09:00:00Z",
+      "actor": "system",
+      "payload": {
+        "stakeholder_id": "legal",
+        "status": "ghosting",
+        "heat_score": 1.5,
+        "last_touchpoint": "MSA redlines unreplied — 18 days since last inbound"
+      }
+    },
+    {
+      "id": "evt-cs-alert-legal",
+      "source": "system",
+      "event_type": "alert_raised",
+      "ts": "2026-05-23T16:00:00Z",
+      "actor": "system",
+      "payload": {
+        "alert_id": "alert-cs-legal-1",
+        "severity": "critical",
+        "kind": "blocker_ghosting",
+        "summary": "Legal counsel Lisa M. ghosting on MSA redlines — CFO ready to PO, procurement blocked on legal paper.",
+        "stakeholder_id": "legal",
+        "evidence": [
+          "Four MSA follow-ups since May 5 with no Lisa M. response",
+          "CFO + Procurement call May 20 — budget approved, waiting on legal",
+          "Legacy Vendor standard terms already on file"
+        ]
+      }
+    },
+    {
+      "id": "evt-cs-rec-legal",
+      "source": "system",
+      "event_type": "recommendation_made",
+      "ts": "2026-05-23T16:05:00Z",
+      "actor": "system",
+      "payload": {
+        "recommendation_id": "rec-cs-legal-1",
+        "alert_id": "alert-cs-legal-1",
+        "kind": "reactive_email",
+        "audience": "manager",
+        "rep_id": "rep-maya",
+        "text": "Escalate legal stall — offer GC redline session to unblock procurement",
+        "draft": {
+          "to": "Lisa M.",
+          "subject": "CloudSync MSA — GC Redline Session This Week",
+          "body": "Hi Lisa,\n\nTom confirmed procurement can PO same-day once legal returns redlines. Sarah approved budget on our May 20 call — we're blocked only on MSA review.\n\nCan we schedule 30 minutes with our GC to walk through pre-approved redlines and close open items?\n\nBest,\nMaya"
+        },
+        "status": "awaiting_approval"
+      }
+    },
+    {
+      "id": "evt-cs-017",
+      "source": "call",
+      "event_type": "call_transcribed",
+      "ts": "2026-05-28T16:00:00Z",
+      "actor": "David L.",
+      "payload": { "participants": ["David L.", "Maya P."], "duration_min": 20 },
+      "derived": { "sentiment": "very_positive", "key_topics": ["pilot completed", "stellar feedback"] }
+    },
+    {
+      "id": "evt-cs-018",
+      "source": "system",
+      "event_type": "alert_raised",
+      "ts": "2026-05-26T16:00:00Z",
+      "actor": "system",
+      "payload": {
+        "alert_id": "alert-cs-quote-1",
+        "severity": "critical",
+        "kind": "quote_submission_failure",
+        "summary": "Quote v2 rejected by procurement portal — 15% discount lacks CFO approval. Resubmission deadline May 28.",
+        "stakeholder_id": "proc",
+        "evidence": [
+          "CPQ quote_rejected May 24 — discount exceeds rep authority",
+          "Tom R. confirmed PO ready same-day once valid quote submitted",
+          "Legacy Vendor quote already on file with standard terms"
+        ]
+      }
+    },
+    {
+      "id": "evt-cs-019",
+      "source": "system",
+      "event_type": "recommendation_made",
+      "ts": "2026-05-26T16:05:00Z",
+      "actor": "system",
+      "payload": {
+        "recommendation_id": "rec-cs-quote-1",
+        "alert_id": "alert-cs-quote-1",
+        "kind": "internal_nudge",
+        "audience": "manager",
+        "rep_id": "rep-maya",
+        "text": "Route quote to CFO for discount approval before portal resubmission deadline",
+        "draft": {
+          "to": "Sarah J.",
+          "subject": "CloudSync Quote Approval — 15% Discount Before May 28 Deadline",
+          "body": "Hi Sarah,\n\nProcurement rejected our quote because the 15% discount needs your pre-approval before portal submission. Tom confirmed they can PO same-day once a valid quote is in.\n\nCan we get your sign-off today so we resubmit before the May 28 deadline?\n\nBest,\nMaya"
+        },
+        "status": "awaiting_approval"
+      }
+    },
+    {
+      "id": "evt-cs-020",
+      "source": "crm",
+      "event_type": "deal_closed_lost",
+      "ts": "2026-06-10T09:00:00Z",
+      "actor": "Maya P.",
+      "payload": { "reason": "Quote never resubmitted after portal rejection — incumbent renewed on file" }
+    },
+    {
+      "id": "evt-cs-021",
+      "source": "system",
+      "event_type": "loss_rca",
+      "ts": "2026-06-11T10:00:00Z",
+      "actor": "system",
+      "payload": {
+        "pattern_id": "pat-cs-rca-1",
+        "scope": "deal",
+        "title": "Root cause: Quote submission failure",
+        "summary": "Procurement-ready deal lost when discounted quote was rejected for missing CFO approval and never resubmitted",
+        "evidence": ["quote_rejected May 24", "No CFO approval logged before May 28 deadline", "Legacy Vendor standard quote already approved"]
+      }
+    },
+    {
+      "id": "evt-cs-022",
+      "source": "system",
+      "event_type": "pattern_written",
+      "ts": "2026-06-11T10:05:00Z",
+      "actor": "system",
+      "payload": {
+        "pattern_id": "pat-team-2",
+        "scope": "team",
+        "title": "Quote submission failure at Procurement",
+        "summary": "When discount > 10% at Procurement, secure CFO approval BEFORE CPQ portal submit — not after rejection",
+        "evidence": ["CloudSync + 2 prior deals", "Portal rejections rarely recovered without same-day exec approval"],
+        "source_deal_ids": ["deal-cloudsync"]
+      }
+    }
+  ]
+}

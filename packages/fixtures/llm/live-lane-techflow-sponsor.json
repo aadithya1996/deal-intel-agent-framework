@@ -1,0 +1,50 @@
+{
+  "slippage_detector": {
+    "verdict": "slipping",
+    "severity": "critical",
+    "confidence": 0.88,
+    "summary": "IncumbentCo undercut our quote by 22% — no competitive counter submitted before rebid deadline",
+    "symptoms": [
+      {
+        "family": "competitive",
+        "suspected_mode": "undercut_on_price",
+        "detectability_tier": "A",
+        "stakeholder_id": "cfo",
+        "detail": "IncumbentCo $1.638M vs our $2.1M; Robert requested rebid by May 27",
+        "citations": ["evt-tf-comp-quote", "evt-tf-quote-1"],
+        "confidence": 0.87
+      }
+    ],
+    "suggested_actions": ["Request VP discount authority", "Schedule CFO pricing sync before rebid deadline"]
+  },
+  "rep_action_auditor": {
+    "verdict": "action_gap",
+    "severity": "warning",
+    "confidence": 0.73,
+    "summary": "Competitive quote received but no counter-pricing or CFO engagement logged",
+    "action_type": "RepAction"
+  },
+  "calibration_critic": {
+    "decision": "alert",
+    "severity": "critical",
+    "merged_summary": "Competitive pricing gap — escalate counter-pricing before rebid deadline",
+    "recommendation": {
+      "kind": "internal_nudge",
+      "owner": "ManagerApproval",
+      "audience": "manager",
+      "primary_stakeholder_id": "cfo",
+      "via_stakeholder_id": "lead_eng",
+      "action_text": "Escalate competitive counter-pricing to Evelyn W. before May 27 rebid"
+    }
+  },
+  "feedback_composer": {
+    "kind": "internal_nudge",
+    "owner": "ManagerApproval",
+    "voice": "rep",
+    "primary_draft": {
+      "to": "Evelyn W.",
+      "subject": "TechFlow Competitive Rebid — IncumbentCo 22% Below Our Quote",
+      "body": "Hi Evelyn,\n\nProcurement shared IncumbentCo's rebid at $1.64M against our $2.1M proposal for the same scope. Robert asked for a competitive counter by May 27.\n\nCan we schedule 20 minutes to discuss a structured counter that protects margin while closing the gap?\n\nBest,\nSam"
+    }
+  }
+}

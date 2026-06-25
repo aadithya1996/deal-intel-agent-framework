@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opportunity - Acme Corp Enterprise Deal | CRM</title>
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/src/styles/layout.css">
+</head>
+<body class="page-fixed">
+
+  <div class="app-container">
+    <!-- CRM Navigation Header -->
+    <header class="crm-header">
+      <div class="crm-logo">
+        <i class="ti ti-building-skyscraper"></i>
+        <span>DREAM TEAM CRM</span>
+      </div>
+      <nav class="crm-nav">
+        <span>Dashboard</span>
+        <span class="active">Deals</span>
+        <span>Contacts</span>
+        <span>Campaigns</span>
+        <span>Analytics</span>
+      </nav>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font-size:12px;text-align:right">
+          <div style="font-weight:600">John Doe</div>
+          <div style="color:var(--color-text-secondary);font-size:10px">Enterprise AE</div>
+        </div>
+        <div style="width:36px;height:36px;border-radius:50%;background:#3b82f6;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px">JD</div>
+      </div>
+    </header>
+
+    <!-- Layout Wrapper -->
+    <div class="crm-layout">
+
+      <!-- Left Sidebar (Collapsible) -->
+      <aside class="crm-sidebar" id="deals-sidebar">
+        <div class="crm-sidebar-header">
+          <span class="crm-sidebar-title">Pipeline Deals</span>
+          <button class="sidebar-toggle" id="toggle-sidebar-btn"><i class="ti ti-menu-2"></i></button>
+        </div>
+        <div class="sidebar-deal-list">
+          <div class="sidebar-deal-item active">
+            <div class="sidebar-deal-icon"><i class="ti ti-building-skyscraper"></i></div>
+            <span class="sidebar-deal-text">Acme Corp</span>
+          </div>
+          <div class="sidebar-deal-item">
+            <div class="sidebar-deal-icon"><i class="ti ti-cloud"></i></div>
+            <span class="sidebar-deal-text">CloudSync</span>
+          </div>
+          <div class="sidebar-deal-item">
+            <div class="sidebar-deal-icon"><i class="ti ti-chart-arrows"></i></div>
+            <span class="sidebar-deal-text">TechFlow Inc.</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CRM Body: Deal Detail Page -->
+      <main class="crm-body">
+      <!-- Left Column: Deal Info, Activity Timeline -->
+      <div class="crm-main-col">
+        <!-- Deal Header -->
+        <div class="deal-hero">
+          <div class="deal-title-grp">
+            <h1>Acme Corp — Global Enterprise Deal</h1>
+            <div class="deal-meta-pills">
+              <span class="badge badge-info"><i class="ti ti-tag"></i><span id="meta-arr">$1,250,000 ARR</span></span>
+              <span class="badge badge-amber"><i class="ti ti-loader"></i><span id="meta-stage">Technical Eval</span></span>
+              <span class="badge badge-gray"><i class="ti ti-calendar"></i><span id="meta-close">Close: Oct 30, 2026</span></span>
+            </div>
+          </div>
+          <div>
+            <button class="btn btn-primary"><i class="ti ti-check"></i>Edit Deal</button>
+            <button class="btn"><i class="ti ti-dots-vertical"></i></button>
+          </div>
+        </div>
+
+        <!-- Deal Fields Grid -->
+        <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:16px">
+          <div class="panel" style="padding:16px">
+            <div style="color:var(--color-text-secondary);font-size:11px">Account Name</div>
+            <div id="account-name-display" style="font-weight:600;font-size:14px;margin-top:2px">Acme Corp</div>
+          </div>
+          <div class="panel" style="padding:16px">
+            <div style="color:var(--color-text-secondary);font-size:11px">Lead Source</div>
+            <div id="meta-source" style="font-weight:600;font-size:14px;margin-top:2px">Inbound - Demo Request</div>
+          </div>
+          <div class="panel" style="padding:16px">
+            <div style="color:var(--color-text-secondary);font-size:11px">Competitors</div>
+            <div id="meta-competitors" style="font-weight:600;font-size:14px;margin-top:2px;color:var(--color-text-danger)">Threads competitors</div>
+          </div>
+        </div>
+
+        <!-- Opportunity Description -->
+        <div class="panel">
+          <h2 class="crm-section-title"><i class="ti ti-notes"></i>Opportunity Notes</h2>
+          <p id="meta-notes" style="font-size:13px;color:var(--color-text-secondary)">
+            Expanding platform-wide deployment across Engineering and Operations divisions. InfoSec has triggered their review cycle, causing a bottleneck. CFO has recently become less responsive, likely due to budget updates or internal shifts.
+          </p>
+        </div>
+
+        <!-- CRM Activity Timeline -->
+        <div>
+          <h2 class="crm-section-title"><i class="ti ti-history"></i>Recent CRM Activities</h2>
+          <div class="crm-activities">
+            <div class="activity-card">
+              <div style="display:flex;justify-content:space-between">
+                <strong style="color:#fbbf24"><i class="ti ti-mail"></i> Outbound Email to CFO Sarah K.</strong>
+                <span class="badge badge-gray">5 days ago</span>
+              </div>
+              <p style="color:var(--color-text-secondary);margin-top:4px">Sent updated pricing spreadsheet and executive summary deck. Requesting a short meeting to discuss. No reply yet.</p>
+              <div class="activity-meta">
+                <span>By: John Doe</span>
+                <span>Inbound/Outbound: Outbound</span>
+              </div>
+            </div>
+            <div class="activity-card">
+              <div style="display:flex;justify-content:space-between">
+                <strong style="color:#34d399"><i class="ti ti-video"></i> Weekly Sync - CTO Raj M. & VP Chen L.</strong>
+                <span class="badge badge-gray">1 day ago</span>
+              </div>
+              <p style="color:var(--color-text-secondary);margin-top:4px">Product alignment and feature roadmap sync. Raj is highly enthusiastic about our AI orchestrator module. Mentioned that InfoSec review is starting.</p>
+              <div class="activity-meta">
+                <span>By: John Doe</span>
+                <span>Inbound/Outbound: Inbound</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Sidebar Widgets -->
+      <div class="crm-sidebar-col">
+        <!-- AI RELATIONSHIP WIDGET (Plugin Widget) -->
+        <div class="crm-widget" id="nexus-widget">
+          <div class="widget-header">
+            <div>
+              <h3 style="font-size:14px;font-weight:700;color:var(--color-text-primary)">Relationship Intelligence</h3>
+              <p style="font-size:10px;color:var(--color-text-secondary);margin-top:1px">AI-driven stakeholder mapping</p>
+            </div>
+            <span class="widget-badge">Plugin Active</span>
+          </div>
+
+          <div class="widget-stats">
+            <div class="widget-stat-card">
+              <div class="widget-stat-val success" id="widget-champions-count">3</div>
+              <div class="widget-stat-label">Champions</div>
+            </div>
+            <div class="widget-stat-card">
+              <div class="widget-stat-val danger" id="widget-risk-count">3</div>
+              <div class="widget-stat-label">At-Risk Contacts</div>
+            </div>
+          </div>
+
+          <!-- Alert summary inside widget -->
+          <div style="font-size:11px;font-weight:600;margin-bottom:6px;color:var(--color-text-primary)">Critical Insights & Actions:</div>
+          <div class="widget-alerts-summary" id="widget-alerts-list">
+            <!-- Loaded dynamically from store -->
+            <div class="widget-alert-item danger">
+              <span>Priya R. (InfoSec) dropping heat</span>
+              <span style="font-size:9px;color:var(--color-text-danger);font-weight:600">ACTION</span>
+            </div>
+            <div class="widget-alert-item warn">
+              <span>0 Finance personas mapped</span>
+              <span style="font-size:9px;color:var(--color-text-warning);font-weight:600">RESOLVE</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="open-graph-btn" style="width:100%;font-size:12px;padding:10px;margin-top:8px">
+            <i class="ti ti-git-fork"></i> Open Relationship Intelligence ↗
+          </button>
+        </div>
+
+        <!-- Standard CRM Info Sidebar Card -->
+        <div class="panel">
+          <h3 style="font-size:13px;font-weight:600;margin-bottom:8px">Deal Team</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
+            <div style="display:flex;justify-content:space-between"><span>Account Exec</span><strong>John Doe</strong></div>
+            <div style="display:flex;justify-content:space-between"><span>Solutions Architect</span><strong>Devin S.</strong></div>
+            <div style="display:flex;justify-content:space-between"><span>Executive Sponsor</span><strong>Sarah L. (VP)</strong></div>
+          </div>
+        </div>
+      </div>
+      </main>
+    </div>
+
+    <!-- FULLSCREEN PLATFORM OVERLAY (Opened when clicked) -->
+    <div class="platform-overlay" id="platform-overlay">
+      <header class="platform-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="btn btn-outline btn-sm" id="close-graph-btn"><i class="ti ti-arrow-left"></i> Back to CRM</button>
+          <span style="font-weight:600;font-size:15px">Relationship Intelligence Platform — Acme Corp</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div style="font-size:12px;color:var(--color-text-secondary)" id="openai-status">
+            <i class="ti ti-brand-openai" style="color:#10a37f"></i> OpenAI LLM API Connected
+          </div>
+          <button class="btn btn-outline btn-sm" id="btn-open-builder"><i class="ti ti-code-plus"></i> Build from Notes</button>
+          <button class="btn btn-outline btn-sm" id="btn-reanalyze"><i class="ti ti-refresh"></i> Run AI Analysis</button>
+        </div>
+      </header>
+
+      <div class="platform-body">
+        <!-- Left: Graph visualization -->
+        <div class="graph-panel-container">
+          <div class="graph-header" style="justify-content: space-between;">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Stakeholder relationship graph</span>
+            </div>
+            <button class="btn btn-outline btn-sm" id="btn-reset-zoom"><i class="ti ti-refresh"></i> Reset Zoom</button>
+          </div>
+
+
+          <div class="graph-view-card">
+            <!-- D3 Svg element -->
+            <svg id="graph-svg-d3"></svg>
+            
+            <!-- Float token count / cache hit metric badge -->
+            <div class="token-badge" id="token-badge">
+              <span>OpenAI API Cache: Active | Cost Saved: $0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Detail and Alert panels stack -->
+        <div class="right-panel-stack">
+          <!-- Node detailed card -->
+          <div class="panel" id="detail-panel">
+            <h3 style="font-size:13px;font-weight:600;margin-bottom:8px">Stakeholder Inspector</h3>
+            <p style="font-size:12px;color:var(--color-text-secondary);margin:0">Click any stakeholder node in the graph to inspect engagement details, AI classification labels, recommended collateral, and generate emails.</p>
+          </div>
+
+          <!-- Alert feed panel -->
+          <div class="panel">
+            <h3 style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--color-text-primary);display:flex;align-items:center;gap:6px">
+              <i class="ti ti-bell" style="color:var(--color-text-danger)"></i> Live Alerts & Risks
+            </h3>
+            <div id="alerts-list-full" style="max-height: 250px; overflow-y: auto;">
+              <!-- Loaded dynamically from store -->
+            </div>
+          </div>
+
+          <!-- Persona Coverage / Gap panel -->
+          <div class="panel">
+            <h3 style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--color-text-primary)">
+              <i class="ti ti-radar"></i> Persona Gap Radar
+            </h3>
+            <div id="persona-coverage-list" style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+              <!-- Loaded dynamically -->
+            </div>
+            <button class="btn btn-outline" id="gap-action-btn" style="margin-top:12px;width:100%;font-size:11px;padding:6px">
+              Draft exec intro to fill Finance gap ↗
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI EMAIL COMPOSER SLIDE-OUT DRAWER -->
+    <div class="action-drawer" id="email-drawer">
+      <div class="drawer-header">
+        <h3 style="font-size:14px;font-weight:700"><i class="ti ti-mail-fast" style="color:#3b82f6"></i> AI Email Composer</h3>
+        <button class="btn btn-outline btn-sm" id="close-email-drawer"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="drawer-body">
+        <div style="background:var(--color-background-secondary);padding:10px;border-radius:var(--border-radius-md);font-size:12px">
+          <div><strong>Recipient:</strong> <span id="email-recipient-name">Sarah K. (CFO)</span></div>
+          <div style="margin-top:4px"><strong>Relationship Status:</strong> <span class="badge badge-amber" id="email-recipient-status">At-Risk</span></div>
+        </div>
+
+        <div>
+          <label style="display:block;font-size:12px;margin-bottom:4px;font-weight:500;color:var(--color-text-secondary)">Select Email Goal</label>
+          <select class="select-input" id="email-goal-select">
+            <option value="reengage">Re-engage (warm check-in)</option>
+            <option value="intro">Request introduction from Champion</option>
+            <option value="share_collateral">Share personalized collateral (case study/whitepaper)</option>
+            <option value="followup">Meeting follow-up & next steps</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="display:block;font-size:12px;margin-bottom:4px;font-weight:500;color:var(--color-text-secondary)">Select Writing Tone</label>
+          <select class="select-input" id="email-tone-select">
+            <option value="csuite">Executive & Direct (C-suite optimized)</option>
+            <option value="casual">Casual & Friendly</option>
+            <option value="technical">Technical & Detail-oriented</option>
+            <option value="formal">Polite & Formal</option>
+          </select>
+        </div>
+
+        <div>
+          <button class="btn btn-primary" id="btn-generate-email" style="width:100%"><i class="ti ti-wand"></i> Generate AI Draft</button>
+        </div>
+
+        <!-- Generated Result Section -->
+        <div id="email-result-section" style="display:none;flex-direction:column;gap:12px;flex-grow:1">
+          <div style="position:relative;flex-grow:1;display:flex;flex-direction:column;">
+            <label style="display:block;font-size:12px;margin-bottom:4px;font-weight:500;color:var(--color-text-secondary)">Email Draft</label>
+            <div style="background:var(--color-background-secondary);border:1px solid var(--color-border-primary);border-radius:var(--border-radius-md);padding:10px;font-size:12px;font-weight:600;margin-bottom:6px">
+              Subject: <span id="email-subject-val">Regarding our discussion...</span>
+            </div>
+            <textarea class="textarea-input" id="email-body-val" style="flex-grow:1;resize:none;min-height:220px;font-family:monospace;font-size:12px"></textarea>
+          </div>
+          
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn btn-primary" id="btn-send-email" style="width:100%"><i class="ti ti-send"></i> Send & Log to CRM</button>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-outline" id="btn-copy-email" style="flex-grow:1"><i class="ti ti-copy"></i> Copy to Clipboard</button>
+              <button class="btn btn-outline" id="btn-regenerate-email"><i class="ti ti-refresh"></i> Regenerate</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SALES COLLATERAL SIDE-OUT DRAWER -->
+    <div class="action-drawer" id="collateral-drawer">
+      <div class="drawer-header">
+        <h3 style="font-size:14px;font-weight:700"><i class="ti ti-files" style="color:#1d9e75"></i> Recommended Collateral</h3>
+        <button class="btn btn-outline btn-sm" id="close-collateral-drawer"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="drawer-body">
+        <p style="font-size:12px;color:var(--color-text-secondary)">Proactively matched resources for <strong id="collateral-target-name">Sarah K.</strong> based on role context and current risks:</p>
+        <div id="collateral-list-container" style="display:flex;flex-direction:column;gap:10px">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMUNICATIONS SEQUENCER DRAWER -->
+    <div class="action-drawer" id="timeline-drawer">
+      <div class="drawer-header">
+        <h3 style="font-size:14px;font-weight:700"><i class="ti ti-timeline" style="color:#fbbf24"></i> AI Outreach Sequence Planner</h3>
+        <button class="btn btn-outline btn-sm" id="close-timeline-drawer"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="drawer-body">
+        <p style="font-size:12px;color:var(--color-text-secondary)">Multi-channel re-engagement timeline designed for <strong id="timeline-target-name">Priya R.</strong>:</p>
+        
+        <div id="timeline-steps-container" style="display:flex;flex-direction:column;gap:16px;position:relative;margin-left:12px;border-left:1px dashed var(--color-border-primary);padding-left:16px;margin-top:10px">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- DYNAMIC GRAPH BUILDER DRAWER -->
+    <div class="action-drawer" id="graph-builder-drawer">
+      <div class="drawer-header">
+        <h3 style="font-size:14px;font-weight:700"><i class="ti ti-code-plus" style="color:#a855f7"></i> Dynamic Graph Builder</h3>
+        <button class="btn btn-outline btn-sm" id="close-builder-drawer"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="drawer-body" style="display:flex;flex-direction:column;height:100%">
+        <p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:12px">Paste your raw CRM notes, meeting transcripts, or email logs below. The AI Agent will parse the organizational structure and construct a new Relationship Graph dynamically.</p>
+        
+        <!-- Feed Demo Data section -->
+        <div style="margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 11px; font-weight: 600; color: var(--color-text-secondary);">Load Demo Notes/Transcript:</span>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button class="btn btn-outline" data-feed="acme-corp" style="font-size: 10px; padding: 2px 8px; height: 24px; min-height: 24px; border-radius: var(--border-radius-md);">Acme Corp</button>
+            <button class="btn btn-outline" data-feed="cloudsync" style="font-size: 10px; padding: 2px 8px; height: 24px; min-height: 24px; border-radius: var(--border-radius-md);">CloudSync</button>
+            <button class="btn btn-outline" data-feed="techflow" style="font-size: 10px; padding: 2px 8px; height: 24px; min-height: 24px; border-radius: var(--border-radius-md);">TechFlow</button>
+            <button class="btn btn-outline" data-feed="alpha" style="font-size: 10px; padding: 2px 8px; height: 24px; min-height: 24px; border-radius: var(--border-radius-md);">Project Alpha</button>
+          </div>
+        </div>
+
+        <textarea class="textarea-input" id="raw-notes-input" style="flex-grow:1;resize:none;min-height:300px;font-size:12px;background:transparent" placeholder="Paste meeting transcripts or CRM notes here..."></textarea>
+
+        <button class="btn btn-primary" id="btn-generate-graph" style="width:100%;margin-top:12px"><i class="ti ti-wand"></i> Generate Graph</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Javascript Modules -->
+  <script type="module" src="/src/main.js"></script>
+    <script>
+      // Sidebar Toggle Logic
+      const toggleBtn = document.getElementById('toggle-sidebar-btn');
+      const sidebar = document.getElementById('deals-sidebar');
+      toggleBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('collapsed');
+      });
+
+      // Demo Contexts
+      const demoContexts = {
+        'Acme Corp': {
+          arr: '$1,250,000 ARR',
+          stage: 'Technical Eval',
+          close: 'Close: Oct 30, 2026',
+          source: 'Inbound - Demo Request',
+          competitors: 'Threads competitors',
+          notes: 'Expanding platform-wide deployment across Engineering and Operations divisions. InfoSec has triggered their review cycle, causing a bottleneck. CFO has recently become less responsive, likely due to budget updates or internal shifts.',
+          rawText: `Meeting Notes: Project Alpha Kickoff
+Attendees: Alice M. (Sales), Bob T. (CTO, Acme Corp), Charlie K. (VP Eng, Acme Corp), Dave S. (InfoSec, Acme Corp), Eve R. (VP Ops, Acme Corp), Frank L. (Customer Success), Grace H. (CFO, Acme Corp), Henry D. (Marketing Dir), Ian W. (External Consultant).
+
+Summary:
+- Bob T. explicitly championed the deployment across both engineering and operations.
+- Charlie K. agreed with Bob, noting that his engineering team needs it urgently.
+- Dave S. (InfoSec) reported to Charlie that the security review is currently stalled.
+- Eve R. mentioned Operations is eager to adopt once InfoSec clears it. Eve reports to Bob.
+- Grace H. (CFO) is holding the budget but has been unresponsive. She has formal authority over Procurement.
+- Henry D. requested Marketing access, aligning closely with Frank's CS team.
+- Ian W. is advising Grace on budget optimization and thinks tool consolidation is key.
+
+Action Items:
+- Charlie to ping Dave regarding the security blocker.
+- Alice to try setting up a sync with Grace and Ian to discuss ROI.`
+        },
+        'CloudSync': {
+          arr: '$850,000 ARR',
+          stage: 'Procurement',
+          close: 'Close: Nov 15, 2026',
+          source: 'Outbound - Cold Email',
+          competitors: 'Legacy Vendor',
+          notes: 'Technical evaluation passed. We are currently stuck in Procurement. The CFO is waiting for final sign-off from Legal, but Legal has not been engaged recently.',
+          rawText: `Meeting Notes: CloudSync Procurement Sync
+Attendees: Mark P. (AE), Sarah J. (CFO, CloudSync), Tom R. (Dir Procurement, CloudSync), Lisa M. (Legal Counsel, CloudSync).
+
+Summary:
+- Sarah J. is the economic buyer but delegates the paperwork to Tom.
+- Tom R. mentioned he cannot sign off until Lisa M. completes the redlines.
+- Lisa M. hasn't replied to our last 3 emails.
+- Sarah and Tom are closely aligned, but Lisa acts independently.
+
+Action Items:
+- Need to find a way to re-engage Legal.`
+        },
+        'TechFlow Inc.': {
+          arr: '$2,100,000 ARR',
+          stage: 'Discovery',
+          close: 'Close: Jan 12, 2027',
+          source: 'Partner Referral',
+          competitors: 'None',
+          notes: 'Massive expansion opportunity. We have a strong technical champion, but the Executive Sponsor is completely ghosting us. Need to map the political landscape.',
+          rawText: `Meeting Notes: TechFlow Discovery
+Attendees: Jessica W. (AE), Mike D. (Lead Engineer, TechFlow), Susan B. (VP Engineering, TechFlow).
+
+Summary:
+- Mike D. loves the product, says it will save them 20 hours a week.
+- Susan B. was supposed to join but no-showed again. Mike reports to Susan.
+- Mike mentioned that Susan is focused on a different Q3 initiative.
+
+Action Items:
+- Try to multi-thread to Susan using our VP of Eng.`
+        }
+      };
+
+      // Deal Selection Logic
+      const dealItems = document.querySelectorAll('.sidebar-deal-item');
+      dealItems.forEach(item => {
+        item.addEventListener('click', () => {
+          dealItems.forEach(d => d.classList.remove('active'));
+          item.classList.add('active');
+          
+          // Update the H1 and Account Name
+          const dealName = item.querySelector('.sidebar-deal-text').textContent.trim();
+          document.querySelector('.deal-title-grp h1').textContent = `${dealName} — Global Enterprise Deal`;
+          document.getElementById('account-name-display').textContent = dealName;
+          document.querySelector('.platform-header span:last-child').textContent = `Relationship Intelligence Platform — ${dealName}`;
+
+          // Update Context Metadata
+          const ctx = demoContexts[dealName];
+          if (ctx) {
+            document.getElementById('meta-arr').textContent = ctx.arr;
+            document.getElementById('meta-stage').textContent = ctx.stage;
+            document.getElementById('meta-close').textContent = ctx.close;
+            document.getElementById('meta-source').textContent = ctx.source;
+            document.getElementById('meta-competitors').textContent = ctx.competitors;
+            document.getElementById('meta-notes').textContent = ctx.notes;
+            
+            const rawNotesInput = document.getElementById('raw-notes-input');
+            if(rawNotesInput) {
+              rawNotesInput.value = ctx.rawText;
+            }
+          }
+
+          // Switch deal in active CRM store namespace
+          if (window.crmStore) {
+            window.crmStore.switchDeal(dealName);
+          }
+        });
+      });
+
+      // Select initial active deal on page load
+      const savedDeal = localStorage.getItem('crm_active_deal') || 'Acme Corp';
+      const initialActive = Array.from(dealItems).find(
+        item => item.querySelector('.sidebar-deal-text').textContent.trim() === savedDeal
+      );
+      if (initialActive) {
+        // Only click if it's not already active to avoid loop, but let's click it to populate DOM elements
+        initialActive.click();
+      }
+
+    </script>
+  </body>
+</html>
